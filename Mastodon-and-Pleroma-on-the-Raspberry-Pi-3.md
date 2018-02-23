@@ -41,8 +41,8 @@ I set up the `eth0` interface with a fixed IP of `192.168.x.y`.
 
 ```bash
 dhcpcd.conf:static ip_address=192.168.x.y/24
-hosts:192.168.2.11	rpi
-hosts:192.168.2.11	rpi.limited.systems
+hosts:192.168.x.y	rpi
+hosts:192.168.x.y	rpi.limited.systems
 ```
 
 ## Installing Mastodon
