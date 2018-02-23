@@ -188,3 +188,22 @@ I installed the `letsencrypt` tool, shut down `nginx` and generated a certificat
 
 ### NOTE: for Mastodon, please see the [Production Guide](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Production-guide.md#lets-encrypt) for full details.
 
+## Running Mastodon or Pleroma
+
+With the above setup, there is one external IP address shared by the two instances, Mastodon on [rpi.limited.systems](rpi.limited.systems) and Pleroma on [pynq.limited.systems](pynq.limited.systems). So you have to select one of them. This is easily done by having a separate nginx config file for each of them. 
+
+* My Mastodon nginx config is almost identical to the [one in the guide](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Production-guide.md#nginx-configuration), except for the `server_name` and the port used for the streaming API, which I changed to `4042`. I also changed this port number in `/etc/systemd/system/mastodon-streaming.service`.
+* My Pleroma nginx config is almost identical to the [one in the guide](https://git.pleroma.social/pleroma/pleroma/wikis/Pleroma%E3%81%AE%E5%85%A5%E3%82%8C%E6%96%B9#pleroma%E3%81%AE%E8%A8%AD%E5%AE%9A), except for the `server_name` and the `location /` entry:
+   ```
+   location / {
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_pass http://127.0.0.1:4000;
+    }
+    ```
+
+## Final Note
+
+My Raspberry Pi is switched off most of the time so the instance urls will most likely not work. 
+
