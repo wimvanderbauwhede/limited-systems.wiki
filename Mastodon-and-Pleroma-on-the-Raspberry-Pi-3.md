@@ -56,17 +56,17 @@ The problem I ran into is that you can't really try out Mastodon unless you have
 Also, the guide says to edit the `.env.production` file. A few points there:
 
 * My PostgreSQL database settings are a bit different from the guide:
-```
-DB_HOST=localhost
-DB_USER=mastodon
-DB_NAME=mastodon
-DB_PASS=mastodon
-```
-* The comments in the `.env.production` file tell you how to generate a number of secret keys, you _must_ do that!
+    ```
+    DB_HOST=localhost
+    DB_USER=mastodon
+    DB_NAME=mastodon
+    DB_PASS=mastodon
+    ```
+* The comments in the `.env.production` file tell you how to generate a number of secret keys, you _must_ generate them, don't leave them blank!
 * I have a single-user instance:
-```
-SINGLE_USER_MODE=true
-```
+    ```
+    SINGLE_USER_MODE=true
+    ```
 ### Mastodon administration
 
 I ran into some trouble with Mastodon and found the following to be very helpful:
