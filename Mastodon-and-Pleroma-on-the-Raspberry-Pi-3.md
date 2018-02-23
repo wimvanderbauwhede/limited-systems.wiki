@@ -18,11 +18,10 @@ The easiest way to get started is to connect a display, keyboard and mouse. The 
 
 ### Accounts
 
-Apart from the `pi` account, I created three other accounts:
+Apart from the default `pi` account, which I only use for VNC access, I created three other accounts:
 
-- `pi`: No SSH; only used for VNC, it is the default account
-- `pleroma`: to run Pleroma, no SSH
-- `mastodon`: to run Mastodon, no SSH 
+- `pleroma`: to run Pleroma, no SSH access allowed
+- `mastodon`: to run Mastodon, no SSH access allowed
 - `wim`: for SSH access, I use key-based access
 
 Edit `/etc/ssh/sshd_config`:
@@ -34,10 +33,11 @@ DenyUsers pi pleroma mastodon
 ```bash
 $ sudo systemctl restart ssh
 ```
+I allowed all three `sudo` access for convenience.
 
 ### IP Setup for wired access
 
-I set up the `eth0` interface with a fixed IP of `192.168.x.y`.
+If it is for some reason not possible to create a fixed IP for WiFi access to your Pi you can use wired access. I set up the `eth0` interface with a fixed IP of `192.168.x.y`.
 
 ```bash
 dhcpcd.conf:static ip_address=192.168.x.y/24
@@ -47,9 +47,11 @@ hosts:192.168.x.y	rpi.limited.systems
 
 ## Installing Mastodon
 
-Setting up Mastodon following the documentation is straightforward. I used [this guide](http://jeanbrito.com/2017/01/23/installing-ruby2-4-on-rails5-environment-on-raspberry-pi-3/) for installing Rails and PostgreSQL on the Pi and [the official Mastodon production guide](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Production-guide.md) to install Mastodon. 
+Setting up Mastodon following the documentation is straightforward. I used [this guide](http://jeanbrito.com/2017/01/23/installing-ruby2-4-on-rails5-environment-on-raspberry-pi-3/) for installing Ruby, Rails and PostgreSQL on the Pi. This is because the Ruby version on the Pi is 2.3.3 and Mastodon requires 2.4 (and will soon require 2.5). 
 
-The problem I ran into is that you can't really try out Mastodon unless you have a domain with an SSL certificate for your instance. As long as that is not the case, you can use it on its local port (`3000` in my case). So I point my browser at `10.0.x.y:3000` for testing.
+Then I used [the official Mastodon production guide](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Production-guide.md) to install Mastodon. 
+
+The problem I ran into is that you can't really try out Mastodon unless you have a domain with an SSL certificate for your instance. As long as that is not the case, you can use it on its local port (`3000` by default). So I point my browser at `10.0.x.y:3000` for testing.
 
 Also, the guide says to edit the `.env.production` file. A few points there:
 
@@ -103,6 +105,8 @@ In rails console:
 
 ## Installing Pleroma
 
+For Pleroma you need Elixir, and the instructions for installing it on the Pi are [here](https://www.erlang-solutions.com/blog/installing-elixir-on-a-raspberry-pi-the-easy-way.html).
+
 Setting up Pleroma is also straightforward, but the [info on the repo page](https://git.pleroma.social/pleroma/) is rather terse, I followed [this guide](https://git.pleroma.social/pleroma/pleroma/wikis/Pleroma%E3%81%AE%E5%85%A5%E3%82%8C%E6%96%B9).
 
 * The configuration for Pleroma is, for development mode, in `config/dev.exs` which includes `config/dev.secret.exs` or, for production mode, `config/prod.exs` which includes `config/prod.secret.exs`. 
@@ -130,8 +134,8 @@ To make the Pi visible from the internet, I need to open a hole in your firewall
 
 ```bash
 root@rpi:/etc# grep -r 10.0.x.y
-hosts:10.0.1.11	rpi
-hosts:10.0.1.11	rpi.limited.systems
+hosts:10.0.x.y	rpi
+hosts:10.0.x.y	rpi.limited.systems
 ```
 
 ## To get external IP and Dynamic DNS:
