@@ -186,7 +186,7 @@ I installed the `letsencrypt` tool, shut down `nginx` and generated a certificat
   $ letsencrypt certonly --standalone -d pynq.limited.systems
 ```
 
-### NOTE: for Mastodon, please see the [Production Guide](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Production-guide.md#lets-encrypt) for full details.
+* NOTE: for Mastodon, please see the [Production Guide](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Production-guide.md#lets-encrypt) for full details.
 
 ## Running Mastodon or Pleroma
 
