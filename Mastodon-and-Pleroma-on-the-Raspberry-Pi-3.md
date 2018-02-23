@@ -1,0 +1,185 @@
+# Mastodon and Pleroma on the Raspberry Pi 3
+
+This is a little guide a wrote for myself when setting up Mastodon and Pleroma on my Raspberry Pi 3.
+
+## Summary
+
+* Setting up Mastodon following the documentation is straightforward. I used [this guide](http://jeanbrito.com/2017/01/23/installing-ruby2-4-on-rails5-environment-on-raspberry-pi-3/) for installing Rails and PostgreSQL on the Pi and [the official Mastodon production guide](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Production-guide.md) to install Mastodon. 
+* Setting up Pleroma is also straightforward, but the [info on the repo page](https://git.pleroma.social/pleroma/) is rather terse, I followed [this guide](https://git.pleroma.social/pleroma/pleroma/wikis/Pleroma%E3%81%AE%E5%85%A5%E3%82%8C%E6%96%B9).
+* Usually you would set up and test Mastodon or Pleroma on a local port as a first step. 
+* But Mastodon only federates if you have a proper domain for your instance, and most ISPs don't allow that for ordinary users. So you need to arrange some form of dynamic DNS. I used *FreeMyIP*, see below.
+* Typically your home router will have a firewall, so you'll have to make sure people can talk to it from the outside.  If you have an Apple Airport this is very easy using the Airport Utility.
+* You need to sort out encryption certificates for your domain, I used *LetsEncrypt*, see below.
+* I use a different subdomain for Mastodon and Pleroma, each with their own certificates. Because I have only one external IP address I can't run both at the same time.
+
+## Getting started on the Raspberry Pi 3
+
+The easiest way to get started is to connect a display, keyboard and mouse. The Pi will boot straight in to a graphical desktop. It will also automatically find your WiFi. You can then do some basic admin like [enabling VNC](https://www.raspberrypi.org/documentation/remote-access/vnc/), setting up wired Ethernet access and creating extra accounts.
+
+### Accounts
+
+Apart from the `pi` account, I created three other accounts:
+
+- `pi`: No SSH; only used for VNC, it is the default account
+- `pleroma`: to run Pleroma, no SSH
+- `mastodon`: to run Mastodon, no SSH 
+- `wim`: for SSH access, I use key-based access
+
+Edit `/etc/ssh/sshd_config`:
+
+```
+AllowUsers wim
+DenyUsers pi pleroma mastodon
+```
+```bash
+$ sudo systemctl restart ssh
+```
+
+### IP Setup for wired access
+
+I set up the `eth0` interface with a fixed IP of `192.168.x.y`.
+
+```bash
+dhcpcd.conf:static ip_address=192.168.x.y/24
+hosts:192.168.2.11	rpi
+hosts:192.168.2.11	rpi.limited.systems
+```
+
+## Installing Mastodon
+
+Setting up Mastodon following the documentation is straightforward. I used [this guide](http://jeanbrito.com/2017/01/23/installing-ruby2-4-on-rails5-environment-on-raspberry-pi-3/) for installing Rails and PostgreSQL on the Pi and [the official Mastodon production guide](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Production-guide.md) to install Mastodon. 
+
+The problem I ran into is that you can't really try out Mastodon unless you have a domain with an SSL certificate for your instance. As long as that is not the case, you can use it on its local port (`3000` in my case). So I point my browser at `10.0.x.y:3000` for testing.
+
+Also, the guide says to edit the `.env.production` file. A few points there:
+
+* My PostgreSQL database settings are a bit different from the guide:
+```
+DB_HOST=localhost
+DB_USER=mastodon
+DB_NAME=mastodon
+DB_PASS=mastodon
+```
+* The comments in the `.env.production` file tell you how to generate a number of secret keys, you _must_ do that!
+* I have a single-user instance:
+```
+SINGLE_USER_MODE=true
+```
+### Mastodon administration
+
+I ran into some trouble with Mastodon and found the following to be very helpful:
+
+#### Adding a user on command line
+
+```bash
+mastodon@rpi:~ $ RAILS_ENV=production bundle exec rails mastodon:add_user
+```
+```
+Mastodon user ..., pwd ...
+```
+
+#### Confirming an email (because I never bothered to set up email support)
+
+```bash
+mastodon@rpi:~ $ USER_EMAIL='...@...' RAILS_ENV=production bundle exec rails mastodon:confirm_email
+```
+
+#### Reactivating a previously deleted user
+
+Start Rails console:
+
+```bash
+mastodon@rpi:~ $ RAILS_ENV=production bundle exec rails c
+```
+In rails console:
+```ruby
+  account = Account.find_by(username: '...', domain: nil)
+  account.suspended = false
+  user = User.create!(email: '...@...', password: '...', account:   account)
+  user.confirm
+  account.save!
+  user.save!
+```````
+
+## Installing Pleroma
+
+Setting up Pleroma is also straightforward, but the [info on the repo page](https://git.pleroma.social/pleroma/) is rather terse, I followed [this guide](https://git.pleroma.social/pleroma/pleroma/wikis/Pleroma%E3%81%AE%E5%85%A5%E3%82%8C%E6%96%B9).
+
+* The configuration for Pleroma is, for development mode, in `config/dev.exs` which includes `config/dev.secret.exs` or, for production mode, `config/prod.exs` which includes `config/prod.secret.exs`. 
+* To generate the secret key `secret_key_base` you can run the command
+```bash
+pleroma@rpi:~/pleroma/config $ mix phx.gen.secret
+```
+* By default, Pleroma runs in development mode. To use production mode, 
+```bash
+pleroma@rpi:~/pleroma MIX_ENV=prod mix phx.server
+```
+
+## Making your instance visible from the internet
+
+To make the Pi visible from the internet, I need to open a hole in your firewall, usually this means on your WiFi router.
+
+### Airport Utility
+
+* I set the Pi WiFi internal IP to `10.0.x.y` fixed using the MAC address of the `wlan0` interface. The Pi will use this automatically.
+* I opened port 443 (SSL) for the Pi
+
+### Update Pi hosts file
+
+* I added the fixed IP to `/etc/hosts`, this is actually not needed for Mastodon or Pleroma.
+
+```bash
+root@rpi:/etc# grep -r 10.0.x.y
+hosts:10.0.1.11	rpi
+hosts:10.0.1.11	rpi.limited.systems
+```
+
+## To get external IP and Dynamic DNS:
+
+I use [freemyip.com](freemyip.com), I registered two subdomains, one for Mastodon one for Pleroma. To bind the domain to the IP address of the Pi, I used following commands:
+
+```bash
+# Find your external IP address
+MY_IP=`dig +short myip.opendns.com @resolver1.opendns.com`
+# Bind it to your domain
+curl "https://freemyip.com/update?token=...&domain=...&myip=$MY_IP"
+```
+
+I created a service on the Pi to renew dynamic DNS, see the repo. 
+
+So now you can access my Mastodon and Pleroma instances via these domains. But this is not good enough because I can't get an SSL certificate for this domain, I need to use a domain that I own for that purpose.
+
+## Setting up a domain 
+
+I used [Vidahost](https://www.vidahost.com/) as provider for my domain, but this should be similar for other providers. I bought the domain `limited.systems`.
+
+I added the domain `rpi.limited.systems` as follows:
+
+| Name | Type | Content |
+| -------- | -------- | -------- | 
+| limited.systems | NS | ns1.vhdns.net | 
+| limited.systems | NS | ns2.vhdns.net | 
+| limited.systems | A | 192.30.252.153 | 
+| www.limited.systems | CNAME | 192.30.252.153 | 
+| rpi.limited.systems | CNAME | ... | 
+| pynq.limited.systems | CNAME | ... | 
+
+The `A` and `www.` `CNAME` records point to GitHub.com, this was something I needed while I was setting up the domains.
+
+## Getting an SSL certificate
+
+Like almost everybody else nowadays, I use LetsEncrypt. 
+
+### Encryption via LetsEncrypt
+
+I installed the `letsencrypt` tool, shut down `nginx` and generated a certificate for my domain. 
+
+```bash
+  $ sudo apt-get install letsencrypt
+  $ service nginx stop
+  $ letsencrypt certonly --standalone -d rpi.limited.systems
+  $ letsencrypt certonly --standalone -d pynq.limited.systems
+```
+
+### NOTE: for Mastodon, please see the [Production Guide](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Production-guide.md#lets-encrypt) for full details.
+
