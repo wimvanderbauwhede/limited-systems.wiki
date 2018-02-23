@@ -107,28 +107,28 @@ In rails console:
 
 For Pleroma you need Elixir, and the instructions for installing it on the Pi are [here](https://www.erlang-solutions.com/blog/installing-elixir-on-a-raspberry-pi-the-easy-way.html).
 
-Setting up Pleroma is also straightforward, but the [info on the repo page](https://git.pleroma.social/pleroma/) is rather terse, I followed [this guide](https://git.pleroma.social/pleroma/pleroma/wikis/Pleroma%E3%81%AE%E5%85%A5%E3%82%8C%E6%96%B9).
+Setting up Pleroma is also straightforward, but the [info on the repo page](https://git.pleroma.social/pleroma/) is rather terse, I followed [this guide](https://git.pleroma.social/pleroma/pleroma/wikis/Pleroma%E3%81%AE%E5%85%A5%E3%82%8C%E6%96%B9). 
 
 * The configuration for Pleroma is, for development mode, in `config/dev.exs` which includes `config/dev.secret.exs` or, for production mode, `config/prod.exs` which includes `config/prod.secret.exs`. 
 * To generate the secret key `secret_key_base` you can run the command
-```bash
-pleroma@rpi:~/pleroma/config $ mix phx.gen.secret
-```
+    ```bash
+    pleroma@rpi:~/pleroma/config $ mix phx.gen.secret
+    ```
 * By default, Pleroma runs in development mode. To use production mode, 
-```bash
-pleroma@rpi:~/pleroma MIX_ENV=prod mix phx.server
-```
+    ```bash
+    pleroma@rpi:~/pleroma MIX_ENV=prod mix phx.server
+    ```
 
 ## Making your instance visible from the internet
 
-To make the Pi visible from the internet, I need to open a hole in your firewall, usually this means on your WiFi router.
+To make the Pi visible from the internet, you need to open a hole in your firewall, usually this means on your WiFi router. 
 
-### Airport Utility
+### Change firewall settings
 
 * I set the Pi WiFi internal IP to `10.0.x.y` fixed using the MAC address of the `wlan0` interface. The Pi will use this automatically.
 * I opened port 443 (SSL) for the Pi
 
-### Update Pi hosts file
+### Update Pi hosts file (optional)
 
 * I added the fixed IP to `/etc/hosts`, this is actually not needed for Mastodon or Pleroma.
 
@@ -140,9 +140,10 @@ hosts:10.0.x.y	rpi.limited.systems
 
 ## To get external IP and Dynamic DNS:
 
-I use [freemyip.com](freemyip.com), I registered two subdomains, one for Mastodon one for Pleroma. To bind the domain to the IP address of the Pi, I used following commands:
+I use [freemyip.com](freemyip.com), I registered two subdomains, one for Mastodon one for Pleroma. To bind the domain to the IP address of the Pi, I use a script with the following commands:
 
 ```bash
+#!/usr/bin/env bash
 # Find your external IP address
 MY_IP=`dig +short myip.opendns.com @resolver1.opendns.com`
 # Bind it to your domain
@@ -151,7 +152,7 @@ curl "https://freemyip.com/update?token=...&domain=...&myip=$MY_IP"
 
 I created a service on the Pi to renew dynamic DNS, see the repo. 
 
-So now you can access my Mastodon and Pleroma instances via these domains. But this is not good enough because I can't get an SSL certificate for this domain, I need to use a domain that I own for that purpose.
+So now you can access your Mastodon and Pleroma instances via these domains. But this is not good enough because you can't get an SSL certificate for this domain, you need to use a domain that you own for that purpose.
 
 ## Setting up a domain 
 
@@ -176,7 +177,7 @@ Like almost everybody else nowadays, I use LetsEncrypt.
 
 ### Encryption via LetsEncrypt
 
-I installed the `letsencrypt` tool, shut down `nginx` and generated a certificate for my domain. 
+I installed the `letsencrypt` tool, shut down `nginx` and generated a certificate for my domains. 
 
 ```bash
   $ sudo apt-get install letsencrypt
