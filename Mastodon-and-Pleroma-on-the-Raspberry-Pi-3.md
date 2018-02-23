@@ -190,7 +190,7 @@ I installed the `letsencrypt` tool, shut down `nginx` and generated a certificat
 
 ## Running Mastodon or Pleroma
 
-With the above setup, there is one external IP address shared by the two instances, Mastodon on [rpi.limited.systems](rpi.limited.systems) and Pleroma on [pynq.limited.systems](pynq.limited.systems). So you have to select one of them. This is easily done by having a separate nginx config file for each of them. 
+With the above setup, there is one external IP address shared by the two instances, Mastodon on [rpi.limited.systems](https://rpi.limited.systems) and Pleroma on [pynq.limited.systems](https://pynq.limited.systems). So you have to select one of them. This is easily done by having a separate nginx config file for each of them. 
 
 * My Mastodon nginx config is almost identical to the [one in the guide](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Production-guide.md#nginx-configuration), except for the `server_name` and the port used for the streaming API, which I changed to `4042`. I also changed this port number in `/etc/systemd/system/mastodon-streaming.service`.
 * My Pleroma nginx config is almost identical to the [one in the guide](https://git.pleroma.social/pleroma/pleroma/wikis/Pleroma%E3%81%AE%E5%85%A5%E3%82%8C%E6%96%B9#pleroma%E3%81%AE%E8%A8%AD%E5%AE%9A), except for the `server_name` and the `location /` entry:
