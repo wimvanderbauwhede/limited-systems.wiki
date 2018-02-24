@@ -3,6 +3,7 @@
 
 The PYNQ-Z1 is a board with a Xilinx Zynq chip, an FPGA-based System-on-Chip with a 650MHz dual-core Cortex-A9 and 512MB RAM.
 
+![PYNQ-Z1 board](https://github.com/wimvanderbauwhede/limited-systems/blob/master/pynq.jpg)
 
 The system runs Ubuntu 15.10 "Wily" for arm64. This is alas not an LTS release, it's End of Life was July 28, 2016. Cue *lots* of problems ...
 
