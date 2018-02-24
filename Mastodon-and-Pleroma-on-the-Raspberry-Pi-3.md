@@ -2,7 +2,8 @@
 
 This is a little guide a wrote for myself when setting up Mastodon and Pleroma on my Raspberry Pi 3. 
 
-The Raspberry Pi is a very popular Arm-based system that runs Linux. It has an quad-core Arm Cortex-A53 CPU and 1GB or memory.
+The Raspberry Pi is a very popular Arm-based system that runs Linux. It has a quad-core Arm Cortex-A53 CPU and 1GB or memory.
+
 ![Raspberry Pi 3 board](https://github.com/wimvanderbauwhede/limited-systems/blob/master/raspberry-pi-3.jpg)
 
 ## Summary
