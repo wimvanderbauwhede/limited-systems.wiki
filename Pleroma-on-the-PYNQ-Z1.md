@@ -1,39 +1,42 @@
 # Pleroma on PYNQ-Z1 
 
-
 The PYNQ-Z1 is a board with a Xilinx Zynq chip, an FPGA-based System-on-Chip with a 650MHz dual-core Cortex-A9 and 512MB RAM.
 
 ![PYNQ-Z1 board](https://github.com/wimvanderbauwhede/limited-systems/blob/master/pynq.jpg)
 
-The system runs Ubuntu 15.10 "Wily" for arm64. This is alas not an LTS release, it's End of Life was July 28, 2016. Cue *lots* of problems ...
+This system does not have enough memory to run Mastodon but enough to run Pleroma. Please read my other guide, [Mastodon and Pleroma on the Raspberry Pi 3](https://github.com/wimvanderbauwhede/limited-systems/wiki/Mastodon-and-Pleroma-on-the-Raspberry-Pi-3) first for links and details on installing Pleroma.
+
+The system runs Ubuntu 15.10 "Wily" for `arm64`. This is alas not an LTS release, its End of Life was July 28, 2016. Cue *lots* of problems ...
 
 In the end I got what I needed by combining `wily`, `wily-updates` with `jessie-backports`. TIL: [Ubuntu Wily and Debian Jessie are basically the same](https://askubuntu.com/questions/445487/what-debian-version-are-the-different-ubuntu-versions-based-on#445496).
 
-
 ## Accessing PYNQ over Ethernet
 
-* SoCS: name is `pynq-1`
-
-* Local access: I use Thunderbolt Ethernet 2 with address `192.168.2.1` and I connect to the board on `192.168.2.10`. With Internet sharing on I can now go on line.
+* The Ethernet device of the board has a fixed IP address `192.168.2.10`. There is no WiFi.
 
 ## Accounts:
 
-* `xilinx` (xilinx)
-* `wim` ( new (lc) bang PY1 (uc) )
+The default account is `xilinx`, password `xilinx`, but I disabled SSH access for that one and created a separate development account `wim` and an account `pleroma`.
 
 ## Distro Problems
 
-Problem is, the distro (wily) is not in the `apt-get` repo as it is too old. The latest Linaro seems to be [Vivid](http://releases.linaro.org/ubuntu/images/developer-arm64/latest/linaro-vivid-developer-20151215-114.tar.gz) which is even older.
-
-For Wily release of the Ubuntu system (15.10), I eventually found out that the file `/etc/apt/sources.list.d/multistrap-wily.list` should look like the following:
+The problem is that the Ubuntu release shipped with the board (15.10 'Wily') is no longer in the standard `apt-get` repo as it is too old. I eventually figured out that the file `/etc/apt/sources.list.d/multistrap-wily.list` should look like the following:
 ```
 deb [arch=armhf] http://old-releases.ubuntu.com/ubuntu wily universe main
 deb-src http://old-releases.ubuntu.com/ubuntu wily universe main
 deb [arch=armhf] http://old-releases.ubuntu.com/ubuntu wily-updates universe main
 deb-src http://old-releases.ubuntu.com/ubuntu wily-updates universe main
 ```
+Furthermore, as detailed below, you also need `/etc/apt/sources.list.d/erlang-solutions.list`:
+```
+deb http://packages.erlang-solutions.com/debian jessie contrib
+```
+And also the Jessie backports as `/etc/apt/sources.list.d/postgres-jessie-backport.list`:
+```
+deb http://ftp.uk.debian.org/debian jessie-backports main
+```
 
-And run `apt-get update` before installing any package.
+Make sure to run `apt-get update` before installing any package. In principle, this should solve all your distro problems; if not, read on.
 
 ## Git Cert problem!
 
@@ -71,15 +74,11 @@ But the actual reason for the problem was ...
 
   ```bash
   apt purge ntp
-
   systemctl start systemd-timesyncd
   systemctl status systemd-timesyncd
   systemctl list-unit-files | grep sync
   ```
-
 * Finally OK!
-
-
 
 ## Elixir is too old!
 
@@ -88,7 +87,7 @@ apt-get install update-manager-core
 ```
 => No good!
 
-So I tried by [adding Debian Jessie packages for erlang and elixir](https://elixir-lang.github.io/install.html#raspberry-pi), as `"/etc/apt/sources.list.d/erlang-solutions.list`:
+So I tried by [adding Debian Jessie packages for erlang and elixir](https://elixir-lang.github.io/install.html#raspberry-pi), as `/etc/apt/sources.list.d/erlang-solutions.list`:
 
 ```
 deb http://packages.erlang-solutions.com/debian jessie contrib
@@ -118,7 +117,7 @@ apt install erlang-xmerl
 ```
 => And then it works!
 
-## PostgreSQL woes
+## PostgreSQL woes!
 
 Creating the PostgreSQL database for Pleroma:
 ```bash
@@ -163,6 +162,8 @@ deb http://ftp.uk.debian.org/debian jessie-backports main
 
 
 ## Saving memory
+
+By default the PYNQ runs Samba for file sharing and Jupyter Notebooks. These us a lot of memory, so I killed them.
 
 ```bash 
 systemctl stop smb*
