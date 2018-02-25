@@ -9,6 +9,7 @@ The Raspberry Pi is a very popular Arm-based system that runs Linux. It has a qu
 ## Summary
 
 * Setting up Mastodon following the documentation is straightforward. I used [this guide](http://jeanbrito.com/2017/01/23/installing-ruby2-4-on-rails5-environment-on-raspberry-pi-3/) for installing Rails and PostgreSQL on the Pi and [the official Mastodon production guide](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Production-guide.md) to install Mastodon. 
+* One point to node: you need extra swap for Mastodon, I increased it to 256MB.
 * Setting up Pleroma is also straightforward, but the [info on the repo page](https://git.pleroma.social/pleroma/) is rather terse, I followed [this guide](https://git.pleroma.social/pleroma/pleroma/wikis/Pleroma%E3%81%AE%E5%85%A5%E3%82%8C%E6%96%B9). For Pleroma you need Elixir, and the instructions for installing it on the Pi are [here](https://www.erlang-solutions.com/blog/installing-elixir-on-a-raspberry-pi-the-easy-way.html).
 * Usually you would set up and test Mastodon or Pleroma on a local port as a first step. 
 * But Mastodon only federates if you have a proper domain for your instance, and most ISPs don't allow that for ordinary users. So you need to arrange some form of dynamic DNS. I used *FreeMyIP*, see below.
@@ -19,6 +20,13 @@ The Raspberry Pi is a very popular Arm-based system that runs Linux. It has a qu
 ## Getting started on the Raspberry Pi 3
 
 The easiest way to get started is to connect a display, keyboard and mouse. The Pi will boot straight in to a graphical desktop. It will also automatically find your WiFi. You can then do some basic admin like [enabling VNC](https://www.raspberrypi.org/documentation/remote-access/vnc/), setting up wired Ethernet access and creating extra accounts.
+
+### Increasing swap space
+
+Mastodon requires a lot of memory, so I had to increase the swap space to 256MB. This is very easy: edit `/etc/dphys-swapfile` to set `CONF_SWAPSIZE=256`, then restart the service:
+```bash
+/etc/init.d/dphys-swapfile restart
+```
 
 ### Accounts
 
