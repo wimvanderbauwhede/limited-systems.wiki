@@ -13,9 +13,9 @@ The Raspberry Pi is a very popular Arm-based system that runs Linux. It has a qu
 * Setting up Pleroma is also straightforward, but the [info on the repo page](https://git.pleroma.social/pleroma/) is rather terse, I followed [this guide](https://git.pleroma.social/pleroma/pleroma/wikis/Pleroma%E3%81%AE%E5%85%A5%E3%82%8C%E6%96%B9). For Pleroma you need Elixir, and the instructions for installing it on the Pi are [here](https://www.erlang-solutions.com/blog/installing-elixir-on-a-raspberry-pi-the-easy-way.html).
 * Update: there is also [this guide for installing on Debian/Ubuntu](https://git.pleroma.social/pleroma/pleroma/wikis/Installing%20on%20debian%20based%20distributions).
 * Usually you would set up and test Mastodon or Pleroma on a local port as a first step. 
-* But Mastodon only federates if you have a proper domain for your instance, and most ISPs don't allow that for ordinary users. So you need to arrange some form of dynamic DNS. I used *FreeMyIP*, see below.
+* But Mastodon only federates if you have a proper domain for your instance, and most ISPs don't allow that for ordinary users. So you need to arrange some form of dynamic DNS. I used [FreeMyIP](http://freemyip.com/), see below.
 * Typically your home router will have a firewall, so you'll have to make sure people can talk to it from the outside.  If you have an Apple Airport this is very easy using the Airport Utility.
-* You need to sort out encryption certificates for your domain, I used *LetsEncrypt*, see below.
+* You need to sort out encryption certificates for your domain, I used [LetsEncrypt](https://letsencrypt.org/), see below.
 * I use a different subdomain for Mastodon and Pleroma, each with their own certificates. Because I have only one external IP address I can't run both at the same time.
 
 ## Getting started on the Raspberry Pi 3
@@ -153,7 +153,7 @@ hosts:10.0.x.y	rpi.limited.systems
 
 ## To get external IP and Dynamic DNS:
 
-I use [freemyip.com](freemyip.com), I registered two subdomains, one for Mastodon one for Pleroma. To bind the domain to the IP address of the Pi, I use a script with the following commands:
+I use [freemyip.com](freemyip.com), I registered two subdomains, one for Mastodon and one for Pleroma. To bind the domain to the IP address of the Pi, I use a script with the following commands:
 
 ```bash
 #!/usr/bin/env bash
@@ -215,6 +215,7 @@ With the above setup, there is one external IP address shared by the two instanc
         proxy_pass http://127.0.0.1:4000;
     }
     ```
+* Both of these go in `/etc/nginx/sites-enabled/`.
 
 ## Final Note
 
