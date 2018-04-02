@@ -41,8 +41,8 @@ Make sure to run `apt-get update` before installing any package. In principle, t
 ## Git Cert problem!
 
 Problem: missing CAcert root certificate. 
-<div style="color: red>
-Solution from [here](https://www.brightbox.com/blog/2014/03/04/add-cacert-ubuntu-debian/) -- but DON'T DO THIS, RED HERRING!
+
+Solution from [here](https://www.brightbox.com/blog/2014/03/04/add-cacert-ubuntu-debian/) -- but *DON'T DO THIS, IT'S A RED HERRING!*
 
 * Create a directory in which to store the CAcert certificate files.
   ```bash
@@ -57,7 +57,7 @@ Solution from [here](https://www.brightbox.com/blog/2014/03/04/add-cacert-ubuntu
   sudo update-ca-certificates
   git config --global http.sslCAinfo /etc/ssl/certs/ca-certificates.crt
   ```
-</div>
+
 But the actual reason for the problem was ...
 
 ## Date not set correctly!
