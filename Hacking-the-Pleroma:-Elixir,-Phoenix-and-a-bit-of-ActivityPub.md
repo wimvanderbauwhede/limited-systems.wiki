@@ -141,7 +141,7 @@ Supervisor.start_link(children, opts)
 ```
 where `start_link()` spawns the top process of the tree, and it spawns all the child processes in the list `children`. 
 
-Pleroma uses a convenient but deprecated module called [Supervisor.Spec](XXX) which provides `worker()` and `supervisor()` functions, for example:
+Pleroma uses a convenient but deprecated module called [Supervisor.Spec](https://hexdocs.pm/elixir/Supervisor.Spec.html) which provides `worker()` and `supervisor()` functions, for example:
 
 ```elixir
 children = [
@@ -169,7 +169,7 @@ This means that the Federator module borrows the `start_link` from the GenServer
 
 ## Hacking Pleroma
 
-After this brief tour of Elixir and Phoenix I want to give an example of adding simple bot functionality to Pleroma.
+After this brief tour of Elixir and Phoenix I want to give an example of adding simple bot functionality to Pleroma. See [my fork of Pleroma](https://git.pleroma.social/andarna/pleroma) for the code.
 
 My bot parses incoming messages for `@pixelbot`, extracts a list of pixel from the message, modifies a canvas with the new pixels and creates a PNG image of the result. It then posts a link to the PNG image. 
 
