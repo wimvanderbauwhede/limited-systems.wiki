@@ -88,8 +88,9 @@ json(UserView.render("user.json", %{user: user}))
 Here, `UserView.render` is defined in [`web/activity_pub/views/user_view.ex`](https://git.pleroma.social/pleroma/pleroma/blob/develop/lib/pleroma/web/activity_pub/views/user_view.ex) for a number of different "*.json" strings. These are not really templates, they are simply used to pattern match on the function definitions.
 
 The more conventional usage to create HTML is also used, e.g. the template [`web/templates/mastodon_api/mastodon/index.html.eex`](https://git.pleroma.social/pleroma/pleroma/blob/develop/lib/pleroma/web/templates/mastodon_api/mastodon/index.html.eex)
-is used in `web/mastodon_api/mastodon_api_controller.ex via the view
+is used in [`web/mastodon_api/mastodon_api_controller.ex`](https://git.pleroma.social/pleroma/pleroma/blob/develop/lib/pleroma/web/mastodon_api/mastodon_api_controller.ex) via the view
 [`web/mastodon_api/views/mastodon_view.ex`](https://git.pleroma.social/pleroma/pleroma/blob/develop/lib/pleroma/web/mastodon_api/views/mastodon_view.ex):
+
 ```elixir
 render(MastodonView, "index.html", %{initial_state: initial_state})
 ```
