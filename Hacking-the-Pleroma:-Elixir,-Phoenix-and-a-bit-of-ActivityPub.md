@@ -6,11 +6,13 @@ Recently I modified my Pleroma instance to support bot services: parse a posted 
 
 ## Elixir
 
-As Pleroma is written in [Elixir](https://elixir-lang.org/) you'll need to learn that language to some extent. If you are familiar with Ruby (or Perl, for that matter) and with the idea of functional programming (everything is a function), then it is quite easy to learn and understand. The [documentation](https://hexdocs.pm/elixir/) and [guides](https://elixir-lang.org/getting-started/introduction.html) are very good. If you've never hear of functional programming, the main difference with e.g. Ruby or Java is that Elixir does not use an object-oriented programming model. Instead, there are functions that manipulate data structures and other functions. A particular consequence of the functional model is that there are not for- or while-loops. Instead, there are what is called higher-order functions which e.g. apply another function to a list. Elixir programs also make a lot more use of recursion. 
+As Pleroma is written in [Elixir](https://elixir-lang.org/) you'll need to learn that language to some extent. If you are familiar with Ruby (or Perl, for that matter) and with the idea of functional programming (everything is a function), then it is quite easy to learn and understand. The [documentation](https://hexdocs.pm/elixir/) and [guides](https://elixir-lang.org/getting-started/introduction.html) are very good. 
+
+If you've never hear of functional programming, the main difference with e.g. Ruby or Java is that Elixir does not use an object-oriented programming model. Instead, there are functions that manipulate data structures and other functions. A particular consequence of the functional model is that there are no for- or while-loops. Instead, there are what is called higher-order functions which e.g. apply another function to a list. Elixir programs also make a lot more use of recursion. 
 
 Another point about Elixir as a web programming language is that it is built on a system where processes communicate by passing messages to one another, and it is  built in such a way that if a process dies it will normally be restarted automatically. This approach makes it very easy to offload work to separate worker processes etc. 
 
-All this comes courtesy of [Erlang](https://www.erlang.org/), the language on which Elixir is built, with its powerfull OTP framework for building applications and its BEAM virtual machine, which manages the processes. 
+All this comes courtesy of [Erlang](https://www.erlang.org/), the language on which Elixir is built, with its powerful OTP framework for building applications and its BEAM virtual machine, which manages the processes. 
 
 ## Phoenix
 
@@ -187,8 +189,7 @@ When the application starts, it launches the PixelBot worker (`bots/pixelbot.ex`
 
 ### A bit of ActivityPub
 
-One of the protocols used for federation is [ActivityPub](https://www.w3.org/TR/activitypub/). The specification is long and not so easy to read. However, for the purpose of hacking Pleroma it mainly
-helps to understand the structure of an ActivityPub _action_ (in this case a post):
+One of the protocols used for federation is [ActivityPub](https://www.w3.org/TR/activitypub/). The specification is long and not so easy to read. However, for the purpose of hacking Pleroma it mainly helps to understand the structure of an ActivityPub _action_ (in this case a post):
 
 ```elixir
 activity = %{
