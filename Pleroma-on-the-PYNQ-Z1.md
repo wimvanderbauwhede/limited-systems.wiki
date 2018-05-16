@@ -1,6 +1,6 @@
 # Pleroma on PYNQ-Z1 
 
-The PYNQ-Z1 is a board with a Xilinx Zynq chip, an FPGA-based System-on-Chip with a 650MHz dual-core Cortex-A9 and 512MB RAM.
+The [PYNQ-Z1](http://www.pynq.io/) is a board with a Xilinx Zynq chip, an FPGA-based System-on-Chip with a 650MHz dual-core Cortex-A9 and 512MB RAM.
 
 ![PYNQ-Z1 board](https://github.com/wimvanderbauwhede/limited-systems/blob/master/pynq.jpg)
 
