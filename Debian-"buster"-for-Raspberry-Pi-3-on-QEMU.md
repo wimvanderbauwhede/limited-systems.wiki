@@ -23,7 +23,7 @@ Therefore, in this tutorial we will use the more generic `virt` model, an Arm pl
 
 ## Changes to the original image
 
-If you got the original image, you'll need to modify it because the `raspi3` and `virt` boards use different names for disk partitions. In the `/etc/fstab`, comment out the entry for the boot partition and change the entry for the root partition to `/dev/vda2 /`, so that the final file looks as follows:
+If you got the original image, you'll need to modify it because the `raspi3` and `virt` boards use different names for disk partitions. In the `/etc/fstab`, comment out the entry for the boot partition (as it is not needed) and change the entry for the root partition to `/dev/vda2`, so that the final file looks as follows:
 
     # The root file system has fs_passno=1 as per fstab(5) for automatic fsck.
     #/dev/mmcblk0p2 / ext4 rw 0 1
@@ -32,7 +32,7 @@ If you got the original image, you'll need to modify it because the `raspi3` and
     # /dev/mmcblk0p1 /boot/firmware vfat rw 0 2
     proc /proc proc defaults 0 0
 
-If you are on a Linux system (or any system that can mount ext4 partitions) you can do this as follows:
+If you are on a Linux system (or any system that can mount _ext4_ partitions) you can do this as follows:
 
     $ fdisk -l 2018-01-08-raspberry-pi-3-buster-PREVIEW.img
 
@@ -74,7 +74,7 @@ You don't need the device tree blob for running on the `virt` board, but it is n
 
 ## Running QEMU
 
-With all these preparations done, we can boot the 64-bit Debian image on QEMU. The Raspberry Pi 3 has an Arm Cortex A53 and 1 GB of RAM so we provide these as CPU (`-cpu`) and memory (`-m`) options.
+With these preparations done, we can boot the 64-bit Debian image on QEMU. The Raspberry Pi 3 has an Arm Cortex A53 and 1 GB of RAM so we provide these as CPU (`-cpu`) and memory (`-m`) options.
 
 The `kernel` and `initrd` options take the relative paths to the extracted kernel and initrd files.
 
@@ -101,8 +101,8 @@ The `hostfwd` is a convenience option which lets you ssh into the guest using
 The complete invocation is:    
 
     $ qemu-system-aarch64 \
-      -kernel bootpart/vmlinuz-4.14.0-3-arm64 \
-      -initrd bootpart/initrd.img-4.14.0-3-arm64 \
+      -kernel debian_bootpart/vmlinuz-4.14.0-3-arm64 \
+      -initrd debian_bootpart/initrd.img-4.14.0-3-arm64 \
       -m 1024 -M virt \
       -cpu cortex-a53 \
       -serial stdio \
@@ -120,6 +120,7 @@ When booting is finished, you will see a prompt
 You can now login with `root` and password `raspberry`. You can create a new user (e.g. _pi_) with the `useradd` command:
 
     $ useradd pi
+
 Start the `ssh` server:
 
     $ systemctl sshd start
