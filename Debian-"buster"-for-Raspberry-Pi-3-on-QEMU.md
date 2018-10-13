@@ -2,7 +2,7 @@
 
 _Date: 2018-10-11_
 
-![Debian "buster" running on QEMU, login prompt.](XXX)
+![Debian "buster" running on QEMU, login prompt.](https://github.com/wimvanderbauwhede/limited-systems/blob/master/Raspberry-Pi-3-QEMU/Debian64bit/run_qemu_debian_w_networking.png)
 
 This tutorial explains how to run a 64-bit Linux distribution for the Raspberry Pi 3 on [QEMU, a generic and open source machine emulator and virtualizer](https://www.qemu.org).
 
