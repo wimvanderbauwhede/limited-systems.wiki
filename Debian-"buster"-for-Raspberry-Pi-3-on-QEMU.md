@@ -2,6 +2,8 @@
 
 _Date: 2018-10-11_
 
+![Debian "buster" running on QEMU, login prompt.](XXX)
+
 This tutorial explains how to run a 64-bit Linux distribution for the Raspberry Pi 3 on [QEMU, a generic and open source machine emulator and virtualizer](https://www.qemu.org).
 
 QEMU supports many physical hardware platforms, and has recently added [support for the Raspberry Pi 3](https://translatedcode.wordpress.com/2018/04/25/debian-on-qemus-raspberry-pi-3-model/) with the `raspi3` model. However, this is only for 64-bit distributions, and there is currently no emulation of the BCM2835 USB controller, so there is no USB support and also, more critically, no networking support.
