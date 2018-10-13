@@ -21,15 +21,13 @@ Therefore, in this tutorial we will use a different board model, the Arm Versati
 
 ## QEMU Raspberry Pi Linux kernel and DTB
 
-You need a separate Linux kernel for the `versatilepb` board on QEMU, and the corresponding device tree blob.
+You need a separate Linux kernel (kernel-qemu-4.14.50-stretch) for the `versatilepb` board on QEMU, and the corresponding device tree blob (versatile-pb.dtb). This is a Raspberry Pi kernel that has been patched to run on the Arm Versatile board.
 
-- Get them from [Dhruv Vyas's qemu-rpi-kernel repo](https://github.com/dhruvvyas90/qemu-rpi-kernel).
-
-This is a Raspberry Pi kernel that has been patched to run on the Arm Versatile board.
+- Get them from [Dhruv Vyas's qemu-rpi-kernel repo](https://github.com/dhruvvyas90/qemu-rpi-kernel) or from [my repo](https://github.com/wimvanderbauwhede/limited-systems/tree/master/Raspberry-Pi-3-QEMU/Raspbian/raspbian_bootpart). Put them in a folder `raspbian_bootpart`.
 
 ## Running QEMU
 
-With all these preparations done, we can boot the Raspbian image on QEMU. We use the `versatilepb` board model (`-M`) and the `arm1176` CPU model (`-cpu`). This board model supports at most 256MB of RAM (`-m`).
+With these preparations done, we can boot the Raspbian image on QEMU. We use the `versatilepb` board model (`-M`) and the `arm1176` CPU model (`-cpu`). This board model supports at most 256MB of RAM (`-m`).
 
 The `-kernel` and `-dtb` options take the relative paths to the kernel and dtb files.
 
@@ -52,8 +50,8 @@ This is a convenience option which lets you ssh into the guest using
 The complete invocation is:    
 
     $ qemu-system-arm \
-       -kernel kernel-qemu-4.14.50-stretch \
-       -dtb versatile-pb.dtb \
+       -kernel raspbian_bootpart/kernel-qemu-4.14.50-stretch \
+       -dtb raspbian_bootpart/versatile-pb.dtb \
        -m 256 -M versatilepb -cpu arm1176 \
        -serial stdio \
        -append "rw console=ttyAMA0 root=PARTUUID=ee25660b-02 rootfstype=ext4  loglevel=8 rootwait fsck.repair=yes memtest=1" \
