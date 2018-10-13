@@ -23,40 +23,55 @@ Therefore, in this tutorial we will use the more generic `virt` model, an Arm pl
 
 ## Changes to the original image
 
-If you got the original image, you'll need to modify it because the `raspi3` and `virt` boards use different names for disk partitions. In the `/etc/fstab`, comment out the entry for the boot partition (as it is not needed) and change the entry for the root partition to `/dev/vda2`, so that the final file looks as follows:
+You'll need to modify the `/etc/fstab` file on the original image because the `raspi3` and `virt` boards use different names for disk partitions. 
 
-    # The root file system has fs_passno=1 as per fstab(5) for automatic fsck.
-    #/dev/mmcblk0p2 / ext4 rw 0 1
-    /dev/vda2 / ext4 rw 0 1
-    # All other file systems have fs_passno=2 as per fstab(5) for automatic fsck.
-    # /dev/mmcblk0p1 /boot/firmware vfat rw 0 2
-    proc /proc proc defaults 0 0
+If you are on a Linux system (or any system that can mount _ext4_ partitions) you can do this by mounting the `ext4` partition from the image, as follows:
 
-If you are on a Linux system (or any system that can mount _ext4_ partitions) you can do this as follows:
+- Create a mount point:
 
-    $ fdisk -l 2018-01-08-raspberry-pi-3-buster-PREVIEW.img
+        $ sudo mkdir /mnt/debian
 
-You should see something like this:
+- Use `fdisk` to get information about the image:
 
-    Disk 2018-01-08-raspberry-pi-3-buster-PREVIEW.img: 1.1 GiB, 1153433600 bytes, 2252800 sectors
-    Units: sectors of 1 * 512 = 512 bytes
-    Sector size (logical/physical): 512 bytes / 512 bytes
-    I/O size (minimum/optimal): 512 bytes / 512 bytes
-    Disklabel type: dos
-    Disk identifier: 0xac8dad98
+        $ fdisk -l 2018-01-08-raspberry-pi-3-buster-PREVIEW.img
 
-    Device                                        Boot  Start     End Sectors  Size Id Type
-    2018-01-08-raspberry-pi-3-buster-PREVIEW.img1        2048  614399  612352  299M  c W95 FAT32 (LBA)
-    2018-01-08-raspberry-pi-3-buster-PREVIEW.img2      614400 2252799 1638400  800M 83 Linux
+    You should see something like this:
 
-You see that the filesystem (.img2) starts at sector 614400. Now take that value and multiply it by 512, in this case it’s 512 * 614400 = 314572800 bytes. Use this value as an offset in the following command:
+        Disk 2018-01-08-raspberry-pi-3-buster-PREVIEW.img: 1.1 GiB, 1153433600 bytes, 2252800 sectors
+        Units: sectors of 1 * 512 = 512 bytes
+        Sector size (logical/physical): 512 bytes / 512 bytes
+        I/O size (minimum/optimal): 512 bytes / 512 bytes
+        Disklabel type: dos
+        Disk identifier: 0xac8dad98
+    
+        Device                                        Boot  Start     End Sectors  Size Id Type
+        2018-01-08-raspberry-pi-3-buster-PREVIEW.img1        2048  614399  612352  299M  c W95 FAT32 (LBA)
+        2018-01-08-raspberry-pi-3-buster-PREVIEW.img2      614400 2252799 1638400  800M 83 Linux
 
-    $ sudo mkdir /mnt/debian
-    $ sudo mount -v -o offset=314572800 -t ext4 ./2018-01-08-raspberry-pi-3-buster-PREVIEW.img /mnt/debian
-    $ sudo vi /mnt/debian/etc/fstab
-    $ sudo umount /mnt/debian/
+    You see that the filesystem (.img2) starts at sector 614400. Now take that value and multiply it by 512, in this case it’s 512 * 614400 = 314572800 bytes. 
 
-If you can't mount the partition on your host, you can do it by booting the image on the proper Raspberry Pi 3 model, see below.
+    Use this value as an offset in the following command:
+
+        $ sudo mount -v -o offset=314572800 -t ext4 ./2018-01-08-raspberry-pi-3-buster-PREVIEW.img /mnt/debian
+
+- Edit the `/etc/fstab` file on the mounted partition:
+
+        $ sudo vi /mnt/debian/etc/fstab
+
+    In the `/etc/fstab`, comment out the entry for the boot partition (as it is not needed) and change the entry for the root partition to `/dev/vda2`, so that the final file looks as follows:
+
+        # The root file system has fs_passno=1 as per fstab(5) for automatic fsck.
+        #/dev/mmcblk0p2 / ext4 rw 0 1
+        /dev/vda2 / ext4 rw 0 1
+        # All other file systems have fs_passno=2 as per fstab(5) for automatic fsck.
+        # /dev/mmcblk0p1 /boot/firmware vfat rw 0 2
+        proc /proc proc defaults 0 0
+
+- Unmount the parition when you're done:
+
+        $ sudo umount /mnt/debian/
+
+If you can't mount the partition on your host, you can do it by booting the image on the proper Raspberry Pi 3 model, [see below](https://github.com/wimvanderbauwhede/limited-systems/wiki/Debian-%22buster%22-for-Raspberry-Pi-3-on-QEMU#access-and-modify-the-original-disk-image-via-qemu).
 
 ## Extracting the kernel and ramdisk images from the boot partition
 
