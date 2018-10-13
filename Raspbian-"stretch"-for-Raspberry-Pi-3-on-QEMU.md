@@ -1,6 +1,6 @@
 # Raspbian "stretch" for Raspberry Pi 3 on QEMU
 
-![Raspbian "buster" stretch on QEMU, login prompt.](XXX)
+![Raspbian "buster" stretch on QEMU, login prompt.](https://github.com/wimvanderbauwhede/limited-systems/blob/master/Raspberry-Pi-3-QEMU/Raspbian/run_qemu_raspbian_w_networking.png)
 
 _Date: 2018-10-12_
 
