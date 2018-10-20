@@ -166,6 +166,6 @@ And that's it, I put the micro-SD card back into the PYNQ board, switched it on 
 
 $ ssh pynq-1
 
-And it worked:
+And it worked, we're running kernel v4.14:
 
 ![New kernel on PYNQ-Z1](https://github.com/wimvanderbauwhede/limited-systems/blob/master/PYNQ-Z1/pynq-1-new-kernel-login.png)
