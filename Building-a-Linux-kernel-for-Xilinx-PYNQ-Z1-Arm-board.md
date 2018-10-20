@@ -115,11 +115,22 @@ Note that `sys` should be renamed or removed as it clashes with the MacOS sys.
 
 #### Soft floating-point stub
 
-The PYNQ board has an Arm Cortex-A9 processor which has a hard floating point unit, so the distrp does not have the file `gnu/stubs-soft.h`. For some reason, the kernel does not use hard floating point instructions, likely because it is more portable and there are very few floating point operations in the kernel code anyway.
+The PYNQ-Z1 board has an Arm Cortex-A9 processor which has a hard floating point unit, so the distro does not have the file `gnu/stubs-soft.h` (it assumes that code is compiled with `-mfloat-abi=hard`). For some reason, the Linux kernel does not use hard floating point instructions, likely because it is more portable and there are very few floating point operations in the kernel code anyway. 
 
-I copied the `gnu/stubs-soft.h` from [this Linaro repo](https://github.com/Albinoman887/linaro/blob/master/arm-cortex_a8-linux-gnueabi/sysroot/usr/include/gnu/stubs-soft.h):
+I copied the `gnu/stubs-soft.h` from [Matt Filetto's Linaro repo](https://github.com/Albinoman887/linaro/blob/master/arm-cortex_a8-linux-gnueabi/sysroot/usr/include/gnu/stubs-soft.h):
 
         $ wget https://github.com/Albinoman887/linaro/blob/master/arm-cortex_a8-linux-gnueabi/sysroot/usr/include/gnu/stubs-soft.h
+
+## Configuring the Linux kernel
+
+Building the Linux kernel has two stages. In the first stage, the build is configured. Then the actual kernel image is built using the generated configuration. This step does not use the cross compiler so a simple `make` is enough.
+As I wanted the default configuration for the Xilinx Zynq board, I used:
+
+        $ make xilinx_zynq_defconfig
+
+Other configurations for Arm boards are available in `arch/arm/configs`.  If you want to explore the configuration or customize it in detail, you can do:
+
+        $ make menuconfig
 
 ## Building the kernel zImage
 
@@ -131,9 +142,11 @@ If what you need is the zImage, then your job is done. Just build the kernel as 
          ~/PYNQ-Z1/linux-xlnx/usr/include/arm-linux-gnueabihf/ \
          make -j8 zImage
 
+The `$PATH` contains the path to the cross-compilation toolchain; the `$CPATH` contains the additional include paths where the compiler should look for header files. The option `-j8` tells make to build in parallel for 8 hardware threads. The `zImage` target builds the compressed kernel image.
+
 ## Building the kernel uImage         
 
-However, my PYNQ-Z1 uses [U-Boot](https://www.denx.de/wiki/U-Boot/) which needs a `uImage` kernel image, which needs the tool `mkimage` to create it, so I had to build u-boot.
+However, my PYNQ-Z1 uses [the U-Boot booloader](https://www.denx.de/wiki/U-Boot/) which needs a `uImage` kernel image, which in turn needs the tool `mkimage` to create it, so I had to build U-Boot first.
 
 #### Get the Device Tree Compiler `dtc`
 
@@ -160,19 +173,19 @@ For the actual build we need some openssl header as well, from `/opt/local/inclu
 
 And then the newly built U-Boot tools need to be added to the `$PATH`, so finally:        
 
-        $ PATH=/Users/wim/Desktop/ARM-OS-book/PYNQ-Z1/u-boot-xlnx/tools/:/opt/local/bin:/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/:$PATH CPATH=~/Desktop/ARM-OS-book/PYNQ-Z1/linux-xlnx/usr/include/:~/Desktop/ARM-OS-book/PYNQ-Z1/linux-xlnx/usr/include/arm-linux-gnueabihf make j=8 UIMAGE_LOADADDR=0x8000 uImage
+        $ PATH=~/PYNQ-Z1/u-boot-xlnx/tools/:/opt/local/bin:/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/:$PATH CPATH=~/PYNQ-Z1/linux-xlnx/usr/include/:~/PYNQ-Z1/linux-xlnx/usr/include/arm-linux-gnueabihf make -j8 UIMAGE_LOADADDR=0x8000 uImage
 
-I changed the U-Boot config file ` uEnv.txt` to point at the new kernel, which I named `uImage-4.14`.
+I changed the U-Boot config file `uEnv.txt` to point at the new kernel, which I named `uImage-4.14`.
 
       kernel=uImage-4.14
 
 Then I mounted the PYNQ disk image, and copied the newly compiled kernel:
 
-$ cp arch/arm/boot/uImage /Volumes/NO\ NAME/uImage-4.14
+    $ cp arch/arm/boot/uImage /Volumes/NO\ NAME/uImage-4.14
 
 And that's it, I put the micro-SD card back into the PYNQ board, switched it on and watched it boot. Then finally:
 
-$ ssh pynq-1
+    $ ssh pynq-1
 
 And it worked, we're running kernel v4.14:
 
