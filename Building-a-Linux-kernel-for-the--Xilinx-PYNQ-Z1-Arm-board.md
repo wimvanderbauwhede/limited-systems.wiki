@@ -1,4 +1,4 @@
-# Building a Linux kernel for Xilinx PYNQ-Z1 Arm board
+# Building a Linux kernel for the Xilinx PYNQ-Z1 Arm board
 
 _2018-10-20_
 
