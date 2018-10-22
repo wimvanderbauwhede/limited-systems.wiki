@@ -10,6 +10,8 @@ The original Linux kernel on my strikingly coloured PYNQ-Z1 board has a bug whic
 
 This is fixed in newer kernels [(see this patch for details)](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=7a3cc2a7b2c723aa552028f4e66841cec183756d) so I decided to build a new Linux kernel for my board.
 
+Much of this tutorial deals with workarounds required to cross-compile a Linux kernel on MacOS, but I have provided the instructions for cross-compiling on a Linux system as well, that is much simpler.
+
 ## Assumptions
 
 This tutorial assumes that you are familiar with working in a terminal with e.g. `bash`, with building code with `make` and the related tools, and know how to use tools like `git`, `ssh`, `wget` or `curl` etc. If you are on MacOS you'll need [Macports](https://www.macports.org/) or [Homebrew](https://brew.sh/).
