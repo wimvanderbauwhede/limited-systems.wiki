@@ -70,7 +70,7 @@ Because MacOS is not GNU/Linux, some header files are missing and some tools are
         $ sudo port install gsed
         $ sudo port install findutils
 
-Then I symlinked `/opt/local/bin/gxargs` to `/opt/local/bin/xargs` and the same for `gstat` to `stat`, and put `/opt/local/bin` first in the `$PATH`.
+Then I symlinked `/opt/local/bin/gxargs` to `/opt/local/bin/xargs` and the same for `gawk` to `awk` and `gstat` to `stat`, and put `/opt/local/bin` first in the `$PATH`.
 
 #### Missing header files
 
@@ -136,8 +136,7 @@ Other configurations for Arm boards are available in `arch/arm/configs`.  If you
 
 If what you need is the zImage, then your job is done. Just build the kernel as follows:
 
-        $ PATH=/opt/local/bin:\
-        /Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/:$PATH \
+        $ PATH=/opt/local/bin:$PATH \
          CPATH=~/PYNQ-Z1/linux-xlnx/usr/include/:\
          ~/PYNQ-Z1/linux-xlnx/usr/include/arm-linux-gnueabihf/ \
          make -j8 zImage
@@ -173,7 +172,7 @@ For the actual build we need some openssl header as well, from `/opt/local/inclu
 
 And then the newly built U-Boot tools need to be added to the `$PATH`, so finally:        
 
-        $ PATH=~/PYNQ-Z1/u-boot-xlnx/tools/:/opt/local/bin:/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/:$PATH CPATH=~/PYNQ-Z1/linux-xlnx/usr/include/:~/PYNQ-Z1/linux-xlnx/usr/include/arm-linux-gnueabihf make -j8 UIMAGE_LOADADDR=0x8000 uImage
+        $ PATH=~/PYNQ-Z1/u-boot-xlnx/tools/:/opt/local/bin:PATH CPATH=~/PYNQ-Z1/linux-xlnx/usr/include/:~/PYNQ-Z1/linux-xlnx/usr/include/arm-linux-gnueabihf make -j8 UIMAGE_LOADADDR=0x8000 uImage
 
 I changed the U-Boot config file `uEnv.txt` to point at the new kernel, which I named `uImage-4.14`.
 
