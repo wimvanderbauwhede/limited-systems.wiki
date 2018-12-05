@@ -4,7 +4,7 @@ There is no official OpenCL implementation for Arm CPUs, but fortunately there i
 
 ## Prerequisites
 
-### Prepare the systems
+### Prepare the system
 First update and upgrade your system packages using following commands. This takes quite long.
 
     sudo apt update  
