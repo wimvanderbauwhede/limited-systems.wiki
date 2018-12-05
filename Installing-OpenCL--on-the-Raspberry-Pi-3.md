@@ -73,15 +73,17 @@ Must be ran via a `sudo raspi-config`. The setting to enable the experimental ha
 
 *** WV: I ignored this
 -->
-## Build PoCL from source
+## Build `pocl` from source
 
 ### Get and unpack the archive
 
-We use version 0.13 as that is the one supporting the LLVM version from the package repository (3.8). If you want a more recent version you would have to [build LLVM and Clang from source](https://solarianprogrammer.com/2018/04/22/raspberry-pi-raspbian-install-clang-compile-cpp-17-programs/). 
+We use pocl version 0.13 as that is the one supporting the LLVM version from the Raspbian repository (3.8). If you want a more recent version you would have to [build LLVM and Clang from source](https://solarianprogrammer.com/2018/04/22/raspberry-pi-raspbian-install-clang-compile-cpp-17-programs/) and [get the pocl sources from GitHub](https://github.com/pocl/pocl). 
 
     wget http://portablecl.org/downloads/pocl-0.13.tar.gz
     tar -zxvf pocl-0.13.tar.gz
     cd pocl-0.13
+
+
 <!--    
 Use git clone rather than a release archive.
 
@@ -105,7 +107,7 @@ On line 335 of `CMakeLists.txt`, add `-std=gnu++11` as follows:
 
 
 
-### Build
+### Build `pocl` 
 
     mkdir build
     cd build  
