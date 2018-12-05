@@ -23,23 +23,21 @@ Run `sudo apt update` again. You can ignore the the warning about missing public
 
 #### Portable Hardware Locality (hwloc)
 
-The [Portable Hardware Locality](https://www.open-mpi.org/projects/hwloc/) (hwloc) software package provides a portable abstraction (across OS, versions, architectures, ...) of the hierarchical topology of modern architectures, including NUMA memory nodes, sockets, shared caches, cores and simultaneous multithreading. It also gathers various system attributes such as cache and memory information as well as the locality of I/O devices such as network interfaces, InfiniBand HCAs or GPUs.
+The [hwloc](https://www.open-mpi.org/projects/hwloc/) (Portable Hardware Locality) software package provides a portable abstraction (across OS, versions, architectures, ...) of the hierarchical topology of modern architectures, including NUMA memory nodes, sockets, shared caches, cores and simultaneous multithreading. It also gathers various system attributes such as cache and memory information as well as the locality of I/O devices such as network interfaces, InfiniBand HCAs or GPUs.
 
-hwloc primarily aims at helping applications with gathering information about increasingly complex parallel computing platforms so as to exploit them accordingly and efficiently. For instance, two tasks that tightly cooperate should probably be placed onto cores sharing a cache. However, two independent memory-intensive tasks should better be spread out onto different sockets so as to maximize their memory throughput. As described in this paper, OpenMP threads have to be placed according to their affinities and to the hardware characteristics. MPI implementations apply similar techniques while also adapting their communication strategies to the network locality as described in this paper or this one.
+_hwloc_ primarily aims at helping applications with gathering information about increasingly complex parallel computing platforms so as to exploit them accordingly and efficiently. 
 
-hwloc may also help many applications just by providing a portable CPU and memory binding API and a reliable way to find out how many cores and/or hardware threads are available.
+_hwloc_ may also help many applications just by providing a portable CPU and memory binding API and a reliable way to find out how many cores and/or hardware threads are available.
 
 #### OpenCL ICD loader
 
-https://github.com/OCL-dev/ocl-icd but there is also https://github.com/KhronosGroup/OpenCL-ICD-Loader
-
-ICD stands for Installable Client Driver. The OpenCL ICD extension (cl_khr_icd) allows multiple implementations of OpenCL to co-exist on the same system. The [OpenCL ICD Loader](https://www.khronos.org/news/permalink/opencl-installable-client-driver-icd-loader) library allows applications to choose a platform from the list of installed platforms and dispatches OpenCL API calls to the underlying implementation.
+ICD stands for Installable Client Driver. The OpenCL ICD extension (cl_khr_icd) allows multiple implementations of OpenCL to co-exist on the same system. The [OpenCL ICD Loader](https://www.khronos.org/news/permalink/opencl-installable-client-driver-icd-loader) library allows applications to choose a platform from the list of installed platforms and dispatches OpenCL API calls to the underlying implementation. The Open Source implementation used by _pocl_ is [ocl-id](https://github.com/OCL-dev/ocl-icd). There is also an implementation provided by the [Khronos Group](https://github.com/KhronosGroup/OpenCL-ICD-Loader).
 
 ### Install LLVM and CLang
 
-The LLVM Project is a collection of modular and reusable compiler and toolchain technologies. Despite its name, LLVM has little to do with traditional virtual machines. The name "LLVM" itself is not an acronym; it is the full name of the project.
+The [LLVM project](https://llvm.org/) is a collection of modular and reusable compiler and toolchain technologies. Despite its name, LLVM has little to do with traditional virtual machines. The name "LLVM" itself is not an acronym; it is the full name of the project.
 
-The Clang project provides a language front-end and tooling infrastructure for languages in the C language family (C, C++, Objective C/C++, OpenCL, CUDA, and RenderScript) for the LLVM project.
+The [Clang project](https://clang.llvm.org/) provides a language front-end and tooling infrastructure for languages in the C language family (C, C++, Objective C/C++, OpenCL, CUDA, and RenderScript) for the LLVM project.
 
     sudo apt install clang-3.8 libclang-3.8-dev
 
@@ -78,6 +76,8 @@ Must be ran via a `sudo raspi-config`. The setting to enable the experimental ha
 ## Build PoCL from source
 
 ### Get and unpack the archive
+
+We use version 0.13 as that is the one supporting the LLVM version from the package repository (3.8). If you want a more recent version you would have to [build LLVM and Clang from source](https://solarianprogrammer.com/2018/04/22/raspberry-pi-raspbian-install-clang-compile-cpp-17-programs/). 
 
     wget http://portablecl.org/downloads/pocl-0.13.tar.gz
     tar -zxvf pocl-0.13.tar.gz
