@@ -97,9 +97,13 @@ git checkout release_0_13-updates  => *** WV: I forgot this!
 -->
 ### Patch the `cmake` configuration
 
+You can download the [modified CMakeLists.txt](https://github.com/wimvanderbauwhede/limited-systems/blob/master/OpenCL/CMakeLists.txt) file or change your local file:
+
 On line 335 of `CMakeLists.txt`, add `-std=gnu++11` as follows:
 
     set(DEFAULT_KERNEL_CLANGXX_FLAGS "-std=gnu++11 -DVML_NO_IOSTREAM ${CLANGXX_STDLIB}")
+
+
 
 ### Build
 
