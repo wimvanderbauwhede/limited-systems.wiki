@@ -1,6 +1,6 @@
-# Installing OpenCL for CPU on the Raspberry Pi 3
+# Installing OpenCL on the Raspberry Pi 3
 
-There is no official OpenCL implementation for Arm CPUs, but fortunately there is [pocl](http://portablecl.org/) (Portable Computing Language), a portable open source implementation of the OpenCL standard (1.2 with some 2.0 features supported). This tutorial explains how to build _pocl_ on the Raspberry Pi 3 B+ running Raspbian Stretch.
+There is no official OpenCL implementation for Arm CPUs, but fortunately there is [pocl](http://portablecl.org/) (Portable Computing Language), a portable open source implementation of the OpenCL standard (1.2 with some 2.0 features supported). This tutorial explains how to build _pocl_ on the Raspberry Pi 3 B+ running Raspbian Stretch. This OpenCL implementation only supports the CPU on the Raspberry Pi 3, the GPU is not supported.
 
 ## Prerequisites
 
@@ -109,7 +109,7 @@ On line 335 of `CMakeLists.txt`, add `-std=gnu++11` as follows:
     make  
     sudo make install  
 
-If you have a lot of time you can run the full test suite by running `make check`. For a quick test if everything works, build and run the [trivial_opencl_program.c]():
+If you have a lot of time you can run the full test suite by running `make check`. For a quick test if everything works, build and run the [trivial_opencl_program.c](https://github.com/wimvanderbauwhede/limited-systems/blob/master/OpenCL/trivial_opencl_program.c):
 
     pi@raspberrypi:~ $ gcc -Wno-deprecated-declarations -o trivial_opencl_program trivial_opencl_program.c -lOpenCL
     pi@raspberrypi:~ $ ./trivial_opencl_program
