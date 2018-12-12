@@ -173,7 +173,8 @@ For the actual build we need some openssl header as well, from `/opt/local/inclu
         $ PATH=/opt/local/bin:/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/:$PATH CPATH=/opt/local/include/ make
 
 And then the newly built U-Boot tools need to be added to the `$PATH`, so finally:        
-
+       
+        $ cd ../linux-xlnx 
         $ PATH=~/PYNQ-Z1/u-boot-xlnx/tools/:/opt/local/bin:PATH CPATH=~/PYNQ-Z1/linux-xlnx/usr/include/:~/PYNQ-Z1/linux-xlnx/usr/include/arm-linux-gnueabihf make -j8 UIMAGE_LOADADDR=0x8000 uImage
 
 I changed the U-Boot config file `uEnv.txt` to point at the new kernel, which I named `uImage-4.14`.
