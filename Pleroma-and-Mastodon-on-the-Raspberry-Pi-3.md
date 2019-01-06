@@ -123,7 +123,42 @@ Setting up Pleroma is also straightforward, but the [info on the repo page](http
 
 ## Installing Mastodon
 
-Setting up Mastodon following the documentation is straightforward. I used [this guide](http://jeanbrito.com/2017/01/23/installing-ruby2-4-on-rails5-environment-on-raspberry-pi-3/) for installing Ruby, Rails and PostgreSQL on the Pi. This is because the Ruby version on the Pi is 2.3.3 and Mastodon requires 2.4 (and will soon require 2.5). 
+Setting up Mastodon following the documentation is straightforward. The Ruby version on the Pi is 2.3.3 and Mastodon requires 2.4 (and will soon require 2.5). To install Ruby 2.4, Rails and Postgresql follow these steps:
+
+* Update the package database
+
+      $ sudo apt-get upgrade
+
+* Install Node
+
+      $ sudo apt-get install nodejs
+
+* Instal rbenv and Ruby 2.4
+
+      $ sudo apt-get install rbenv ruby-build 
+      $ echo 'eval "$(rbenv init -)"' >> ~/.bashrc
+
+* Build ruby
+
+      $ rbenv install --list                            
+      $ MAKE_OPTS="-j 4" rbenv install 2.4.0           
+      $ rbenv global 2.4.0                            
+
+* Check that it works
+
+      $ ruby --version
+      => ruby 2.4.0p0 (2016-12-24 revision57164) [armv7l-linux-eabihf]
+      $ which ruby
+      => /home/pi/.rbenv/shims/ruby
+
+* Install Rails
+ 
+      $ gem install bundler
+      $ gem install rails
+
+* Install Postgresql
+
+      $ sudo apt install postgresql libpq-dev postgresql-client postgresql-client-common -y
 
 Then I used [the official Mastodon production guide](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Production-guide.md) to install Mastodon. 
 
