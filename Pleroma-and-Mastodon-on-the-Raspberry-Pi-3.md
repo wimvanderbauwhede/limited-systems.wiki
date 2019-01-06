@@ -114,8 +114,10 @@ Setting up Pleroma is also straightforward, but the [info on the repo page](http
 * The configuration for Pleroma is, for development mode, in `config/dev.exs` which includes `config/dev.secret.exs` or, for production mode, `config/prod.exs` which includes `config/prod.secret.exs`. 
 * To generate the secret key `secret_key_base` you can run the command
     ```bash
-    pleroma@rpi:~/pleroma/config $ mix phx.gen.secret
+    pleroma@rpi:~/pleroma $ mix phx.gen.secret
     ```
+    This will print a key which you can copy and paste into `  secret_key_base: "..."`  
+
 * By default, Pleroma runs in development mode. To use production mode, 
     ```bash
     pleroma@rpi:~/pleroma MIX_ENV=prod mix phx.server
