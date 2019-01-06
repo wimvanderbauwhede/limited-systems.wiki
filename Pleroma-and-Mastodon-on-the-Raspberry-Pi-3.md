@@ -23,6 +23,26 @@ The Raspberry Pi is a very popular Arm-based system that runs Linux. It has a qu
 
 The easiest way to get started is to connect a display, keyboard and mouse. The Pi will boot straight in to a graphical desktop. It will also automatically find your WiFi. You can then do some basic admin like [enabling VNC](https://www.raspberrypi.org/documentation/remote-access/vnc/), setting up wired Ethernet access and creating extra accounts.
 
+Make sure that the Raspbian on your Pi is up-to-date:
+
+```bash
+    $ sudo apt-get update
+    $ sudo apt-get dist-upgrade
+```
+At the time of writing (2019-01-05), after doing this, the distro is Stretch:
+
+```bash
+    $ cat /etc/os-release
+    PRETTY_NAME="Raspbian GNU/Linux 9 (stretch)"
+```
+
+The Linux kernel is now:
+
+```bash
+    Linux 4.14.79-v7+ #1159 SMP Sun Nov 4 17:50:20 GMT 2018 armv7l
+```
+This is advertised on log in or you can run `uname -a` to get this information.
+
 ### Increasing swap space
 
 Mastodon requires a lot of memory, so I had to increase the swap space to 256MB. This is very easy: edit `/etc/dphys-swapfile` to set `CONF_SWAPSIZE=256`, then restart the service:
@@ -63,26 +83,7 @@ hosts:192.168.x.y	rpi.limited.systems
 
 ### Installing Elixir
 
-For Pleroma you need Elixir, and the instructions for installing it on the Pi are [here](https://www.erlang-solutions.com/blog/installing-elixir-on-a-raspberry-pi-the-easy-way.html).
-
-Make sure that the Raspbian on your Pi is up-to-date:
-
-```bash
-    $ sudo apt-get update
-    $ sudo apt-get dist-upgrade
-```
-At the time of writing (2019-01-05), after doing this, the distro is (still) Stretch:
-
-```bash
-    $ cat /etc/os-release
-    PRETTY_NAME="Raspbian GNU/Linux 9 (stretch)"
-```
-
-The Linux kernel is now:
-
-```bash
-    Linux 4.14.79-v7+ #1159 SMP Sun Nov 4 17:50:20 GMT 2018 armv7l
-```
+For Pleroma you need Elixir, and the instructions for installing it on the Pi are [here](https://www.erlang-solutions.com/blog/installing-elixir-on-a-raspberry-pi-the-easy-way.html)
 
 The Elixir version is the latest version offered by [Erlang Solutions](https://www.erlang-solutions.com/resources/download.html):
 
