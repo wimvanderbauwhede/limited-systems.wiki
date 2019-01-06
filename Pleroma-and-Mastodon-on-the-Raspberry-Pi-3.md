@@ -1,6 +1,6 @@
-# Mastodon and Pleroma on the Raspberry Pi 3
+# Pleroma and Mastodon on the Raspberry Pi 3
 
-This is a little guide a wrote for myself when setting up Mastodon and Pleroma on my Raspberry Pi 3. 
+This is a little guide a wrote for myself when setting up Pleroma and Mastodon on my Raspberry Pi 3. 
 
 The Raspberry Pi is a very popular Arm-based system that runs Linux. It has a quad-core Arm Cortex-A53 CPU and 1GB or memory.
 
@@ -8,12 +8,13 @@ The Raspberry Pi is a very popular Arm-based system that runs Linux. It has a qu
 
 ## Summary
 
-* Setting up Mastodon following the documentation is straightforward. I used [this guide](http://jeanbrito.com/2017/01/23/installing-ruby2-4-on-rails5-environment-on-raspberry-pi-3/) for installing Rails and PostgreSQL on the Pi and [the official Mastodon production guide](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Production-guide.md) to install Mastodon. 
+* Update: I have stopped running Mastodon on my Pi as it needs too much memory, I only run Pleroma now. So this tutorial is only kept up-to-date for Pleroma.
+* Setting up Pleroma is straightforward, but the [info on the repo page](https://git.pleroma.social/pleroma/) is rather terse, I followed [this guide](https://git.pleroma.social/pleroma/pleroma/wikis/Pleroma%E3%81%AE%E5%85%A5%E3%82%8C%E6%96%B9). For Pleroma you need Elixir, and the instructions for installing it on the Pi are [here](https://www.erlang-solutions.com/blog/installing-elixir-on-a-raspberry-pi-the-easy-way.html).
+* There is also [this guide for installing on Debian/Ubuntu](https://git.pleroma.social/pleroma/pleroma/wikis/Installing%20on%20debian%20based%20distributions).
+* Setting up Mastodon following the documentation is also straightforward. I used [this guide](http://jeanbrito.com/2017/01/23/installing-ruby2-4-on-rails5-environment-on-raspberry-pi-3/) for installing Rails and PostgreSQL on the Pi and [the official Mastodon production guide](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Production-guide.md) to install Mastodon. 
 * One point to note: you need extra swap for Mastodon, I increased it to 256MB.
-* Setting up Pleroma is also straightforward, but the [info on the repo page](https://git.pleroma.social/pleroma/) is rather terse, I followed [this guide](https://git.pleroma.social/pleroma/pleroma/wikis/Pleroma%E3%81%AE%E5%85%A5%E3%82%8C%E6%96%B9). For Pleroma you need Elixir, and the instructions for installing it on the Pi are [here](https://www.erlang-solutions.com/blog/installing-elixir-on-a-raspberry-pi-the-easy-way.html).
-* Update: there is also [this guide for installing on Debian/Ubuntu](https://git.pleroma.social/pleroma/pleroma/wikis/Installing%20on%20debian%20based%20distributions).
 * Usually you would set up and test Mastodon or Pleroma on a local port as a first step. 
-* But Mastodon only federates if you have a proper domain for your instance, and most ISPs don't allow that for ordinary users. So you need to arrange some form of dynamic DNS. I used [FreeMyIP](http://freemyip.com/), see below.
+* But Mastodon and Pleroma only federate if you have a proper domain for your instance, and most ISPs don't allow that for ordinary users. So you need to arrange some form of dynamic DNS. I used [FreeMyIP](http://freemyip.com/), see below.
 * Typically your home router will have a firewall, so you'll have to make sure people can talk to it from the outside.  If you have an Apple Airport this is very easy using the Airport Utility.
 * You need to sort out encryption certificates for your domain, I used [LetsEncrypt](https://letsencrypt.org/), see below.
 * I use a different subdomain for Mastodon and Pleroma, each with their own certificates. Because I have only one external IP address I can't run both at the same time.
@@ -57,6 +58,67 @@ dhcpcd.conf:static ip_address=192.168.x.y/24
 hosts:192.168.x.y	rpi
 hosts:192.168.x.y	rpi.limited.systems
 ```
+
+## Installing Pleroma
+
+### Installing Elixir
+
+For Pleroma you need Elixir, and the instructions for installing it on the Pi are [here](https://www.erlang-solutions.com/blog/installing-elixir-on-a-raspberry-pi-the-easy-way.html).
+
+Make sure that the Raspbian on your Pi is up-to-date:
+
+```bash
+    $ sudo apt-get update
+    $ sudo apt-get dist-upgrade
+```
+At the time of writing (2019-01-05), after doing this, the distro is (still) Stretch:
+
+```bash
+    $ cat /etc/os-release
+    PRETTY_NAME="Raspbian GNU/Linux 9 (stretch)"
+```
+
+The Linux kernel is now:
+
+```bash
+    Linux 4.14.79-v7+ #1159 SMP Sun Nov 4 17:50:20 GMT 2018 armv7l
+```
+
+The Elixir version is the latest version offered by [Erlang Solutions](https://www.erlang-solutions.com/resources/download.html):
+
+```bash
+    $ elixir -v
+    Erlang/OTP 20 [erts-9.1.5] [source] [smp:4:4] [ds:4:4:10] [async-threads:10] [kernel-poll:false]
+
+    Elixir 1.6.1 (compiled with OTP 19)
+```
+### Building Pleroma
+The most recent Pleroma requires Elixir version 1.7 or newer. This is actually because of the [ex_doc](https://github.com/elixir-lang/ex_doc) dependency. To get around this, you need to make the following changes in `mix.exs`:
+
+Change the Elixir version to match the version on the Pi:
+
+        #elixir: "~> 1.7",
+        elixir: "~> 1.6",
+
+Changed the `ex_doc` version as per their documentation:
+
+        #{:ex_doc, "~> 0.19", only: :dev, runtime: false},
+        {:ex_doc, "~> 0.18.0", only: :dev, runtime: false},     
+
+
+### Setting up Pleroma
+
+Setting up Pleroma is also straightforward, but the [info on the repo page](https://git.pleroma.social/pleroma/) is rather terse, I followed [this guide](https://git.pleroma.social/pleroma/pleroma/wikis/Pleroma%E3%81%AE%E5%85%A5%E3%82%8C%E6%96%B9). 
+
+* The configuration for Pleroma is, for development mode, in `config/dev.exs` which includes `config/dev.secret.exs` or, for production mode, `config/prod.exs` which includes `config/prod.secret.exs`. 
+* To generate the secret key `secret_key_base` you can run the command
+    ```bash
+    pleroma@rpi:~/pleroma/config $ mix phx.gen.secret
+    ```
+* By default, Pleroma runs in development mode. To use production mode, 
+    ```bash
+    pleroma@rpi:~/pleroma MIX_ENV=prod mix phx.server
+    ```
 
 ## Installing Mastodon
 
@@ -114,23 +176,7 @@ In rails console:
   user.confirm
   account.save!
   user.save!
-```````
-
-## Installing Pleroma
-
-For Pleroma you need Elixir, and the instructions for installing it on the Pi are [here](https://www.erlang-solutions.com/blog/installing-elixir-on-a-raspberry-pi-the-easy-way.html).
-
-Setting up Pleroma is also straightforward, but the [info on the repo page](https://git.pleroma.social/pleroma/) is rather terse, I followed [this guide](https://git.pleroma.social/pleroma/pleroma/wikis/Pleroma%E3%81%AE%E5%85%A5%E3%82%8C%E6%96%B9). 
-
-* The configuration for Pleroma is, for development mode, in `config/dev.exs` which includes `config/dev.secret.exs` or, for production mode, `config/prod.exs` which includes `config/prod.secret.exs`. 
-* To generate the secret key `secret_key_base` you can run the command
-    ```bash
-    pleroma@rpi:~/pleroma/config $ mix phx.gen.secret
-    ```
-* By default, Pleroma runs in development mode. To use production mode, 
-    ```bash
-    pleroma@rpi:~/pleroma MIX_ENV=prod mix phx.server
-    ```
+```
 
 ## Making your instance visible from the internet
 
