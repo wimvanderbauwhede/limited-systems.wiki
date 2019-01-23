@@ -9,7 +9,7 @@ The Raspberry Pi is a very popular Arm-based system that runs Linux. It has a qu
 ## Summary
 
 * Update: I have stopped running Mastodon on my Pi as it needs too much memory, I only run Pleroma now. So this tutorial is only kept up-to-date for Pleroma.
-* Setting up Pleroma is straightforward, but the [info on the repo page](https://git.pleroma.social/pleroma/) is rather terse, I followed [this guide](https://git.pleroma.social/pleroma/pleroma/wikis/Pleroma%E3%81%AE%E5%85%A5%E3%82%8C%E6%96%B9). For Pleroma you need Elixir, and the instructions for installing it on the Pi are [here](https://www.erlang-solutions.com/blog/installing-elixir-on-a-raspberry-pi-the-easy-way.html).
+* Setting up Pleroma is straightforward, but the [info on the repo page](https://git.pleroma.social/pleroma/pleroma) is rather terse, I followed [this guide](https://git.pleroma.social/pleroma/pleroma/wikis/Pleroma%E3%81%AE%E5%85%A5%E3%82%8C%E6%96%B9). For Pleroma you need Elixir, and the instructions for installing it on the Pi are [here](https://www.erlang-solutions.com/blog/installing-elixir-on-a-raspberry-pi-the-easy-way.html).
 * There is also [this guide for installing on Debian/Ubuntu](https://git.pleroma.social/pleroma/pleroma/wikis/Installing%20on%20debian%20based%20distributions).
 * Setting up Mastodon following the documentation is also straightforward. I used the instructions below to install Rails and PostgreSQL on the Pi and [the official Mastodon production guide](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Production-guide.md) to install Mastodon. 
 * One point to note: you need extra swap for Mastodon, I increased it to 256MB.
