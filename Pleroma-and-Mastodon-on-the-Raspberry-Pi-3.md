@@ -94,14 +94,15 @@ The Elixir version is the latest version offered by [Erlang Solutions](https://w
     Elixir 1.6.1 (compiled with OTP 19)
 ```
 ### Building Pleroma
-The most recent Pleroma requires Elixir version 1.7 or newer. This is actually because of the [ex_doc](https://github.com/elixir-lang/ex_doc) dependency. To get around this, you need to make the following changes in `mix.exs`:
+
+The most recent Pleroma requires Elixir version 1.7 or newer. This is actually because of the [ex_doc](https://github.com/elixir-lang/ex_doc) dependency. If your Elixir version is older, you need to make the following changes in `mix.exs`:
 
 Change the Elixir version to match the version on the Pi:
 
         #elixir: "~> 1.7",
         elixir: "~> 1.6",
 
-Changed the `ex_doc` version as per their documentation:
+Changed the `ex_doc` version as per their documentation to match this:
 
         #{:ex_doc, "~> 0.19", only: :dev, runtime: false},
         {:ex_doc, "~> 0.18.0", only: :dev, runtime: false},     
