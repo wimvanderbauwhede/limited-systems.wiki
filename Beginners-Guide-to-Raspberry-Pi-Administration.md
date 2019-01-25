@@ -1,6 +1,6 @@
 # Beginners Guide to Raspberry Pi Administration
 
-The purpose of this guide is to give you an overview of what you need to know if you want to use a Rapberry Pi as a server, for example to run [Pleroma](https://blog.soykaf.com/post/what-is-pleroma/) or [Mastodon](https://joinmastodon.org/), a simple web site or any other service.
+The purpose of this guide is to give you an overview of what you need to know if you want to use a Rapberry Pi as a server, for example to run [Pleroma](https://blog.soykaf.com/post/what-is-pleroma/) or [Mastodon](https://joinmastodon.org/), or a simple web site or any other service.
 
  The guide explain the following basics:
  - Networking
