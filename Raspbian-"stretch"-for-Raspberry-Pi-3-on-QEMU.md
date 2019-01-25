@@ -13,7 +13,7 @@ Therefore, in this tutorial we will use a different board model, the Arm Versati
 
 ## QEMU version
 
-- Get QEMU 2.12.0 or later (I did not test a later version) from [qemu.org](https://www.qemu.org/download/)
+- Get QEMU 2.11.0 or later (I did not test a later version) from [qemu.org](https://www.qemu.org/download/)
 
 ## Raspbian image
 
