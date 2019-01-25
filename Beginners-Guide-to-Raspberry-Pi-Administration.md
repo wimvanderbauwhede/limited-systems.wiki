@@ -1,6 +1,6 @@
 # Beginners Guide to Raspberry Pi Administration
 
-The purpose of this guide is to give you an overview of what you need to know if you want to use a Rapberry Pi as a server, for example to run [Pleroma](https://blog.soykaf.com/post/what-is-pleroma/) or [Mastodon](https://joinmastodon.org/), or a simple web site or any other service.
+The purpose of this guide is to give you an overview of what you need to know if you want to use a Raspberry Pi as a server, for example to run [Pleroma](https://blog.soykaf.com/post/what-is-pleroma/) or [Mastodon](https://joinmastodon.org/), or a simple web site or any other service.
 
  The guide explain the following basics:
  - Networking
@@ -229,17 +229,6 @@ or
 
 You will be prompted for a password and when this is accepted you get a command line on the Raspberry Pi.
 
-
-<!--
-## Security
-
-[[ here we talk about permissions, services, firewalls etc 
-
-Maybe I will keep this for later?
-]]
--->
-
-
 ## Installing software
 
 ### Managing software packages
@@ -289,3 +278,54 @@ You would do this only once. From then on, every time you want to update the sou
     git pull
 
 This is all you need to download source code with git. If you want to learn more, there is [a free e-book](https://git-scm.com/book/en/v2), and of course there is `man git`.
+
+## Building software
+
+[[
+Nothing specific but explain the logic:
+- get the software
+- get its dependencies
+- configure the build
+- build
+- test
+- run
+
+
+]]
+
+### Build tools
+
+[[ I suppose I will use mix as example and explain targets, and say this is the same for make, cmake, etc]]
+
+## Setting up and running services
+
+[[ This is about systemd I guess ]]
+
+[^1]: The name Bash  is a pun. It stands for "Bourne Again SHell", because it replaced the older Bourne shell, named after Stephen Bourne who created it in 1979.
+
+
+<!--
+## Before getting started
+
+[pic of the pi]
+HHH Read sections below
+HHH this later
+I will assume for simplicity that you have connected a keyboard, mouse and display to your Pi and that you have access to the internet. HHHEven if this is not the case, read the guide as if it was the case, at the end it will explain what to do if you don't have a keyboard, mouse and display.
+endHHH
+
+[[
+
+Where to I talk about letsencrypt, dyndns etc?
+
+]]
+
+-->
+
+<!--
+## Security
+
+[[ here we talk about permissions, services, firewalls etc 
+
+Maybe I will keep this for later?
+]]
+-->
