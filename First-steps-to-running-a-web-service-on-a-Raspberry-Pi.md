@@ -14,6 +14,11 @@ After reading this guide you will be able to follow any tutorial for setting up 
  - [Building software](#building-software)
  - [Setting up and running services](#setting-up-and-running-services)
 
+#### Note to experts:
+
+- This guide only covers the very basics
+- I have simplified many concepts for the sake of clarity and brevity 
+
 ## Networking
 
 Since you want to run an internet service, let's look at the very basics of networking.
@@ -26,7 +31,7 @@ The Raspberry Pi 3 can provide network access via either a wireless (WiFi) or a 
 
 ### IP address, host name, domain name, DNS
 
-This section explains the basic concepts behind networking on the internet.
+This section explains the basic concepts behind networking on the internet. It only deals with IP version 4 (IPv4), not with IP version 6, because that is still the most widely used and it is easier to explain.
 
 #### IP address
 
