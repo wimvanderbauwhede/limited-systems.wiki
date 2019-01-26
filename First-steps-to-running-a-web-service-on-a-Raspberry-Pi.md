@@ -21,7 +21,6 @@ Since you want to run an internet service, let's look at the very basics of netw
 ### Connectivity
 
 ![Picture of the Raspberry Pi 3](https://raw.githubusercontent.com/wimvanderbauwhede/limited-systems/master/raspberry-pi-3.jpg)
-[^2]
 
 The Raspberry Pi 3 can provide network access via either a wireless (WiFi) or a wired (Ethernet) _interface_. An _interface_ is part of the computer hardware that connects the computer to the network. Both of these interfaces to the network have a unique identifier called _MAC address_, and they also have a name like `eth0` and `wlan0`. You may sometimes need the name or identifier for certain network administration tasks. We'll see later where you can find them.
 
@@ -43,9 +42,9 @@ There are four types of IP addresses:
 
 Now you may wonder: if my laptop's WiFi interface has a private address, how come I can go on the internet? Where is the public address? That brings us to another key component in the internet: the _router_. The router is a special device that takes care of connecting computers, either via Ethernet cables or WiFi. For a typical home network, the router will have one interface with a public IP address and one with a private IP address. It allows computers on the private network to access the internet. I can also allow computers on the internet to access computers on your private network, but to do that you'll have to configure the router because by default it will shield your private network.   
 
-[Provide a diagram]
-[The diagram shows a wireless router, a number of devices, and a cable modem connected to the internet;
-]
+
+![The diagram shows a wireless router and a number of devices connected to a service on the internet](https://raw.githubusercontent.com/wimvanderbauwhede/limited-systems/master/networking.png)
+[^2]
 
 #### Your public IP address
 
@@ -102,10 +101,7 @@ If your Rasberry Pi has a single IP address or full name, how can we access a sp
 
 Most internet services today are web services. A typical scenario is to run a web service on your public domain on port 80 or 443. This web service talks via a local address to your own service, e.g. Pleroma, on a registered port, e.g. 4000. Usually your own service will talk to a database service, also on the local IP address, but on a different port, e.g. PostgreSQL uses port 5432. In this way, your own service and database are shielded from the internet.
 
-[Provide a diagram]
-
-
-
+![Diagram of a typical web service on a Raspberry Pi, using pleroma, postgresql and nginx. Also shown is the router and the internet as a cloud.](https://raw.githubusercontent.com/wimvanderbauwhede/limited-systems/master/service_communication.png)
 
 ## Command line and terminal
 
