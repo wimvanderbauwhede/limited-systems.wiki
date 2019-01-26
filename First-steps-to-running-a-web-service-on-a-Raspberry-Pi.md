@@ -2,6 +2,8 @@
 
 The purpose of this guide is to give you an overview of what you need to know if you want to use a Rapberry Pi as a server, for example to run [Pleroma](https://blog.soykaf.com/post/what-is-pleroma/) or [Mastodon](https://joinmastodon.org/), or a simple web site or any other service.
 
+After reading this guide you will be able to follow any tutorial for setting up a specific service on your Raspberry Pi.
+
  The guide explain the following basics:
  - [Networking](#networking)
  - [Services, servers and clients](#services-clients-servers-and-ports)
