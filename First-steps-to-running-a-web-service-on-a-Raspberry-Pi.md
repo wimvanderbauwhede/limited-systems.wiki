@@ -54,8 +54,7 @@ However, most often this address is not fixed, so every time you connect to the 
 
 #### Host names and domain names
 
-IP addresses are hard to remember. Instead, you can give your computer a name, this is the _host name_. For example, out of the box your Raspberry Pi is called `raspberrypi`. HHHfirstname.surname - official purposes
-You can also give a name to a group of computers, this is called a _domain name_, for example the domain for this guide is HHH`limited.systems`. So if I have a Raspberry Pi with host name `rpi` then its full name  is `rpi.limited.systems`. The technical term is _fully qualified domain name_ but I will just call it _full name_.
+IP addresses are hard to remember. Instead, you can give your computer a name, this is the _host name_. For example, out of the box your Raspberry Pi is called `raspberrypi`. You can think of this as the equivalent of a person's first name. This is OK for use on a private network (equivalent to a people in a family using first names). For official purposes, you also need a surname. For computers, this is called a _domain name_, for example the domain I use for my Raspberry Pis is called `limited.systems`. So if I have a Raspberry Pi with host name `rpi` then its full name  is `rpi.limited.systems`. The technical term is _fully qualified domain name_ but I will just call it _full name_.
 
 Out of the box the domain that your Raspberry Pi uses is called `local` so its full name is `raspberrypi.local`; this is _not_ an official domain, it only works on a private network. 
 
@@ -105,8 +104,7 @@ Most internet services today are web services. A typical scenario is to run a we
 
 ## Command line and terminal
 
-Out of the box, when you start the Raspberry Pi it will present a graphical user interface (GUI). You can do many system administration tasks using this GUI but sooner or later you will need to use a different interface called a command line interface. To use this interface you start an application called a _terminal_. This terminal application simply provides you with a window where you can type commands, execute them and see the results. This command line interface is also called a shell and HHH linux bash
-HHHThe Raspberry Pi runs Raspbian, which is a flavour of Linux. The shell it uses is called _bash_ [^1].
+Out of the box, when you start the Raspberry Pi it will present a graphical user interface (GUI). You can do many system administration tasks using this GUI but sooner or later you will need to use a different interface called a command line interface. To use this interface you start an application called a _terminal_. This terminal application simply provides you with a window where you can type commands, execute them and see the results. This command line interface is also called a _shell_. The Raspberry Pi runs Raspbian, which is a flavour of Linux. The shell it uses is called _bash_ [^1].
 
 A command typically consists of the name of a program to run together with additional information such as any files or other inputs this program should use. To execute a command you typed, hit RETURN; to edit it, you can use the left/right arrows and delete/backspace.
 
