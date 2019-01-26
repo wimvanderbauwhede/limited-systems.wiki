@@ -4,7 +4,7 @@ The purpose of this guide is to give you an overview of what you need to know if
 
 After reading this guide you will be able to follow any tutorial for setting up a specific service on your Raspberry Pi.
 
- The guide explain the following basics:
+ The guide explains the following basics:
  - [Networking](#networking)
  - [Services, servers and clients](#services-clients-servers-and-ports)
  - [Use of the command line and remote access](#command-line-and-terminal)
