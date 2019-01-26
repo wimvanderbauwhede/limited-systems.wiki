@@ -334,7 +334,7 @@ The [Raspberry Pi documentation](https://www.raspberrypi.org/documentation/linux
 
 ## Next steps
 
-You are now ready to follow any tutorial for installing a service on your Raspberry Pi. For example have a look at [my tutorial about installing Pleroma and Mastodon](). Have fun!
+You are now ready to follow any tutorial for installing a service on your Raspberry Pi. For example have a look at [my tutorial about installing Pleroma and Mastodon](https://github.com/wimvanderbauwhede/limited-systems/wiki/Pleroma-and-Mastodon-on-the-Raspberry-Pi-3). Have fun!
 
 [^1]: The name Bash  is a pun. It stands for "Bourne Again SHell", because it replaced the older Bourne shell, named after Stephen Bourne who created it in 1979.
 
