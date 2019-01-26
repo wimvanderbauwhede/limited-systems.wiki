@@ -20,7 +20,7 @@ Since you want to run an internet service, let's look at the very basics of netw
 
 ### Connectivity
 
-[Picture of the Raspberry Pi 3](https://raw.githubusercontent.com/wimvanderbauwhede/limited-systems/master/raspberry-pi-3.jpg)
+![Picture of the Raspberry Pi 3](https://raw.githubusercontent.com/wimvanderbauwhede/limited-systems/master/raspberry-pi-3.jpg)
 [^2]
 
 The Raspberry Pi 3 can provide network access via either a wireless (WiFi) or a wired (Ethernet) _interface_. An _interface_ is part of the computer hardware that connects the computer to the network. Both of these interfaces to the network have a unique identifier called _MAC address_, and they also have a name like `eth0` and `wlan0`. You may sometimes need the name or identifier for certain network administration tasks. We'll see later where you can find them.
