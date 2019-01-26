@@ -178,7 +178,9 @@ There are many commands to work with files and folders, here are the most common
 
 To edit a file on command line on the Pi, the easiest way is to use the command `editor name-of-the-file`. It will open the file in an easy-to-use editor.
 
-Have a look at their `man` pages as they come with many handy options.
+Two more very useful commands are `find` (to find a file in a folder) and `grep` (to find certain keywords or patterns in a file).
+
+Have a look at the `man` pages for these commands as they come with many handy options.
 
 ### File systems
 
@@ -232,9 +234,9 @@ The superuser can give ordinary user superuser priviliges for some or all tasks 
 You should only use superuser access for tasks that really need it. The main tasks for which you need superuser access are:
 
 - Creating and managing user accounts (using `useradd`,`userdel`,`usermod`) and groups (`groupadd`, `groupdel`, `groupmod`)
-- Installing software (using `apt`, see the next section XXX)
+- Installing software (using `apt`, see [the next section](#installing-software))
 - Configuring services (by creating and editing configuration files in `/etc`) 
-- Setting up, running and stopping system services (using `systemctl`, see section XX)
+- Setting up, running and stopping system services (using `systemctl`, see section [Setting up and running services](#setting-up-and-running-services))
 
 In particular, you do _not_ need superuser access to use `git` and to build software.
 
@@ -275,7 +277,7 @@ Here is a list of the most used `apt` commands and their purpose:
 - `apt list` 	Lists packages corresponding to given criteria (installed, upgradable, ...)
 - `apt edit-sources` 	Edits list of repository sources
 
-For more details, see `man apt`. 
+For more details, see [Ubuntu's apt user guide](https://help.ubuntu.com/lts/serverguide/apt.html.en) or `man apt`. 
 
 ### Using git
 
@@ -301,7 +303,7 @@ Building software from source code is not particularly difficult. It always foll
 - test it
 - run it
 
-### Build tools
+### Build tools
 
 Most modern software uses a _build tool_ to control the process of building the application from source code. There are many different build tools. The oldest but still widely used one is called `make`. To build Mastodon you would use a tool called `rake` and to build Pleroma a tool called `mix`. All these tools have in common that they can do differnt tasks by using extra arguments (called _targets_ or _actions_). For example, a typical use of `make` would be
 
@@ -316,7 +318,7 @@ A more modern build tool like `mix` would handle tasks like downloading and buil
     mix compile
     mix test
 
-It's important to check the documentation for the differnt tasks that the build tool should do, and when to do them.
+Because the actions can be different for each application you want to build, the software documentation will explain the different tasks that the build tool should do, and when to do them.
 
 ## Setting up and running services
 
