@@ -33,7 +33,8 @@ The `-kernel` and `-dtb` options take the relative paths to the kernel and dtb f
 
 The `-serial stdio` option redirects the boot output messages and the console to your terminal. You can control the log level using `loglevel=` in the `-append` string, which contains all options to be passed on to the kernel at boot time. On the physical Raspberry Pi, these options can be provided in the `cmdline.txt` file.
 
-In our case, the key option is `root=PARTUUID=ee25660b-02` which tells the kernel the location of the root partition to be mounted. Note also `console=ttyAMA0`, the Arm equivalent of `console=ttyS0` on Intel machines.
+In our case, the key option is `root=/dev/sda2` which tells the kernel the location of the root partition to be mounted. You can also use PARTUUID=ee25660b-02 instead of /dev/sda2 if you use *exactly* the same image as I did.
+Note also `console=ttyAMA0`, the Arm equivalent of `console=ttyS0` on Intel machines. 
 
 The memory card is modeled using
 
@@ -54,7 +55,7 @@ The complete invocation is:
        -dtb raspbian_bootpart/versatile-pb.dtb \
        -m 256 -M versatilepb -cpu arm1176 \
        -serial stdio \
-       -append "rw console=ttyAMA0 root=PARTUUID=ee25660b-02 rootfstype=ext4  loglevel=8 rootwait fsck.repair=yes memtest=1" \
+       -append "rw console=ttyAMA0 root=/dev/sda2 rootfstype=ext4  loglevel=8 rootwait fsck.repair=yes memtest=1" \
        -drive file=2018-10-09-raspbian-stretch-lite.img,format=raw \
        -redir tcp:5022::22  \
        -no-reboot
