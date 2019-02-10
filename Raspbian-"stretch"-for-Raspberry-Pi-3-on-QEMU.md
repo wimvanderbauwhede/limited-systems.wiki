@@ -31,10 +31,13 @@ With these preparations done, we can boot the Raspbian image on QEMU. We use the
 
 The `-kernel` and `-dtb` options take the relative paths to the kernel and dtb files.
 
-The `-serial stdio` option redirects the boot output messages and the console to your terminal. You can control the log level using `loglevel=` in the `-append` string, which contains all options to be passed on to the kernel at boot time. On the physical Raspberry Pi, these options can be provided in the `cmdline.txt` file.
+The `-serial stdio` option redirects the boot output messages and the console to your terminal. You can control the log level using `loglevel=` in the `-append` string, which contains all options to be passed on to the kernel at boot time. On the physical Raspberry Pi, these options can be provided in the `cmdline.txt` file. Note also `console=ttyAMA0`, the Arm equivalent of `console=ttyS0` on Intel machines. 
 
-In our case, the key option is `root=/dev/sda2` which tells the kernel the location of the root partition to be mounted. You can also use PARTUUID=ee25660b-02 instead of /dev/sda2 if you use *exactly* the same image as I did.
-Note also `console=ttyAMA0`, the Arm equivalent of `console=ttyS0` on Intel machines. 
+
+In our case, the key option is `root=/dev/sda2` which tells the kernel the location of the root partition to be mounted. 
+
+You can also use `PARTUUID=...` instead of `/dev/sda2`. `PARTUUID` means *Partition Universally Unique Identifier*. This is not needed for our use with QEMU but it is if you want to boot from a USB drive, because you can't rely on the name and need the unique partition identifier. If you use *exactly* the same image as I did then the PARTUUID is `ee25660b-02`. To get the actual PARTUUID for the Raspbian instance you downloaded, the easiest way is to look in the file `cmdline.txt` in the boot partition on the image file. In Linux, you can mount the partition following the approach [as explained in my Debian tutorial](https://github.com/wimvanderbauwhede/limited-systems/wiki/Debian-%22buster%22-for-Raspberry-Pi-3-on-QEMU). On MacOS you can just double-click on the image file. On Windows you can use 7Zip.
+
 
 The memory card is modeled using
 
