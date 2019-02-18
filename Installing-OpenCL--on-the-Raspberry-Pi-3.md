@@ -21,6 +21,8 @@ Run `sudo apt update` again. You can ignore the the warning about missing public
 
     sudo apt install libhwloc-dev ocl-icd-opencl-dev libglew-dev libedit-dev zlib1g-dev
 
+The first two of these, `hwloc` and `ocl-icd`, are OpenCL specific:
+
 #### Portable Hardware Locality (hwloc)
 
 The [hwloc](https://www.open-mpi.org/projects/hwloc/) (Portable Hardware Locality) software package provides a portable abstraction (across OS, versions, architectures, ...) of the hierarchical topology of modern architectures, including NUMA memory nodes, sockets, shared caches, cores and simultaneous multithreading. It also gathers various system attributes such as cache and memory information as well as the locality of I/O devices such as network interfaces, InfiniBand HCAs or GPUs.
@@ -45,11 +47,11 @@ The [Clang project](https://clang.llvm.org/) provides a language front-end and t
 
 [CMake](https://cmake.org/) is an open-source, cross-platform family of tools designed to build, test and package software. CMake is used to control the software compilation process using simple platform and compiler independent configuration files, and generate native makefiles and workspaces that can be used in the compiler environment of your choice.
 
-    sudo install cmake
+    sudo apt install cmake
 
 [SCons](https://scons.org/) is an Open Source software construction tool—that is, a next-generation build tool. Think of SCons as an improved, cross-platform substitute for the classic Make utility with integrated functionality similar to autoconf/automake and compiler caches such as ccache. In short, SCons is an easier, more reliable and faster way to build software.
 
-sudo install scons
+    sudo apt install scons
 
 <!--
 # LLVM 3.7 + CLang => Version 1.2: Supports LLVM 6.0 and 7.0. pocl-1.2.tar.gz
