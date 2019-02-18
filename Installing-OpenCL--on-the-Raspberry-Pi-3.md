@@ -117,7 +117,7 @@ On line 335 of `CMakeLists.txt`, add `-std=gnu++11` as follows:
     make  
     sudo make install  
 
-If you have a lot of time you can run the full test suite by running `make check`. For a quick test if everything works, build and run the [trivial_opencl_program.c](https://github.com/wimvanderbauwhede/limited-systems/blob/master/OpenCL/trivial_opencl_program.c):
+If you have a lot of time you can run the full test suite by running `make check`. For a quick test if everything works, build and run the [trivial_opencl_program.c](https://raw.githubusercontent.com/wimvanderbauwhede/limited-systems/master/OpenCL/trivial_opencl_program.c):
 
     pi@raspberrypi:~ $ gcc -Wno-deprecated-declarations -o trivial_opencl_program trivial_opencl_program.c -lOpenCL
     pi@raspberrypi:~ $ ./trivial_opencl_program
