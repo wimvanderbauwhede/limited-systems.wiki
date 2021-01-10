@@ -91,24 +91,9 @@ The Elixir version is the latest version offered by [Erlang Solutions](https://w
 
     Elixir 1.6.1 (compiled with OTP 19)
 ```
-### Building Pleroma
+### Building and setting up Pleroma
 
-The most recent Pleroma requires Elixir version 1.7 or newer. This is actually because of the [ex_doc](https://github.com/elixir-lang/ex_doc) dependency. If your Elixir version is older, you need to make the following changes in `mix.exs`:
-
-Change the Elixir version to match the version on the Pi:
-
-        #elixir: "~> 1.7",
-        elixir: "~> 1.6",
-
-Changed the `ex_doc` version as per their documentation to match this:
-
-        #{:ex_doc, "~> 0.19", only: :dev, runtime: false},
-        {:ex_doc, "~> 0.18.0", only: :dev, runtime: false},     
-
-
-### Setting up Pleroma
-
-Setting up Pleroma is also straightforward, but the [info on the repo page](https://git.pleroma.social/pleroma/) is rather terse, I followed [this guide](https://git.pleroma.social/pleroma/pleroma/wikis/Pleroma%E3%81%AE%E5%85%A5%E3%82%8C%E6%96%B9). 
+Building and setting up Pleroma is also straightforward, I followed [this guide](https://docs-develop.pleroma.social/backend/installation/debian_based_en/). 
 
 * The configuration for Pleroma is, for development mode, in `config/dev.exs` which includes `config/dev.secret.exs` or, for production mode, `config/prod.exs` which includes `config/prod.secret.exs`. 
 * To generate the secret key `secret_key_base` you can run the command
@@ -121,99 +106,6 @@ Setting up Pleroma is also straightforward, but the [info on the repo page](http
     ```bash
     pleroma@rpi:~/pleroma MIX_ENV=prod mix phx.server
     ```
-
-## Installing Mastodon
-
-Setting up Mastodon following the documentation is straightforward. The Ruby version on the Pi is 2.3.3 and Mastodon requires 2.4 (and will soon require 2.5). To install Ruby 2.4, Rails and Postgresql follow these steps:
-
-* Update the package database
-
-      $ sudo apt-get upgrade
-
-* Install Node
-
-      $ sudo apt-get install nodejs
-
-* Instal rbenv and Ruby 2.4
-
-      $ sudo apt-get install rbenv ruby-build 
-      $ echo 'eval "$(rbenv init -)"' >> ~/.bashrc
-
-* Build ruby
-
-      $ rbenv install --list                            
-      $ MAKE_OPTS="-j 4" rbenv install 2.4.0           
-      $ rbenv global 2.4.0                            
-
-* Check that it works
-
-      $ ruby --version
-      => ruby 2.4.0p0 (2016-12-24 revision57164) [armv7l-linux-eabihf]
-      $ which ruby
-      => /home/pi/.rbenv/shims/ruby
-
-* Install Rails
- 
-      $ gem install bundler
-      $ gem install rails
-
-* Install Postgresql
-
-      $ sudo apt install postgresql libpq-dev postgresql-client postgresql-client-common -y
-
-Then I used [the official Mastodon production guide](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Production-guide.md) to install Mastodon. 
-
-The problem I ran into is that you can't really try out Mastodon unless you have a domain with an SSL certificate for your instance. As long as that is not the case, you can use it on its local port (`3000` by default). So I point my browser at `10.0.x.y:3000` for testing.
-
-Also, the guide says to edit the `.env.production` file. A few points there:
-
-* My PostgreSQL database settings are a bit different from the guide:
-    ```
-    DB_HOST=localhost
-    DB_USER=mastodon
-    DB_NAME=mastodon
-    DB_PASS=mastodon
-    ```
-* The comments in the `.env.production` file tell you how to generate a number of secret keys, you _must_ generate them, don't leave them blank!
-* I have a single-user instance:
-    ```
-    SINGLE_USER_MODE=true
-    ```
-### Mastodon administration
-
-I ran into some trouble with Mastodon and found the following to be very helpful:
-
-#### Adding a user on command line
-
-```bash
-mastodon@rpi:~ $ RAILS_ENV=production bundle exec rails mastodon:add_user
-```
-```
-Mastodon user ..., pwd ...
-```
-
-#### Confirming an email (because I never bothered to set up email support)
-
-```bash
-mastodon@rpi:~ $ USER_EMAIL='...@...' RAILS_ENV=production bundle exec rails mastodon:confirm_email
-```
-
-#### Reactivating a previously deleted user
-
-Start Rails console:
-
-```bash
-mastodon@rpi:~ $ RAILS_ENV=production bundle exec rails c
-```
-In rails console:
-```ruby
-  account = Account.find_by(username: '...', domain: nil)
-  account.suspended = false
-  user = User.create!(email: '...@...', password: '...', account:   account)
-  user.confirm
-  account.save!
-  user.save!
-```
 
 ## Making your instance visible from the internet
 
