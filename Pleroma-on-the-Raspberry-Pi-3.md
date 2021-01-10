@@ -1,6 +1,6 @@
-# Pleroma and Mastodon on the Raspberry Pi 3
+# Pleroma on the Raspberry Pi 3
 
-This is a little guide a wrote for myself when setting up Pleroma and Mastodon on my Raspberry Pi 3. 
+This is a little guide a wrote for myself when setting up Pleroma on my Raspberry Pi 3. 
 
 The Raspberry Pi is a very popular Arm-based system that runs Linux. It has a quad-core Arm Cortex-A53 CPU and 1GB or memory.
 
@@ -8,16 +8,14 @@ The Raspberry Pi is a very popular Arm-based system that runs Linux. It has a qu
 
 ## Summary
 
-* Update: I have stopped running Mastodon on my Pi as it needs too much memory, I only run Pleroma now. So this tutorial is only kept up-to-date for Pleroma.
 * Setting up Pleroma is straightforward, but the [info on the repo page](https://git.pleroma.social/pleroma/pleroma) is rather terse, I followed [this guide](https://git.pleroma.social/pleroma/pleroma/wikis/Installing%20on%20debian%20based%20distributions). For Pleroma you need Elixir, and the instructions for installing it on the Pi are [here](https://www.erlang-solutions.com/blog/installing-elixir-on-a-raspberry-pi-the-easy-way.html).
 * There is also [this guide for installing on Debian/Ubuntu](https://git.pleroma.social/pleroma/pleroma/wikis/Installing%20on%20debian%20based%20distributions).
-* Setting up Mastodon following the documentation is also straightforward. I used the instructions below to install Rails and PostgreSQL on the Pi and [the official Mastodon production guide](https://github.com/tootsuite/documentation/blob/master/Running-Mastodon/Production-guide.md) to install Mastodon. 
-* One point to note: you need extra swap for Mastodon, I increased it to 256MB.
-* Usually you would set up and test Mastodon or Pleroma on a local port as a first step. 
-* But Mastodon and Pleroma only federate if you have a proper domain for your instance, and most ISPs don't allow that for ordinary users. So you need to arrange some form of dynamic DNS. I used [FreeMyIP](http://freemyip.com/), see below.
+
+* Usually you would set up and test Pleroma on a local port as a first step. 
+* But Pleroma only federates if you have a proper domain for your instance, and most ISPs don't allow that for ordinary users. So you need to arrange some form of dynamic DNS. I used [FreeMyIP](http://freemyip.com/), see below.
 * Typically your home router will have a firewall, so you'll have to make sure people can talk to it from the outside.  If you have an Apple Airport this is very easy using the Airport Utility.
 * You need to sort out encryption certificates for your domain, I used [LetsEncrypt](https://letsencrypt.org/), see below.
-* I use a different subdomain for Mastodon and Pleroma, each with their own certificates. Because I have only one external IP address I can't run both at the same time.
+* I use a different subdomains, e.g. for Pleroma and Mastodon, each with their own certificates. Because I have only one external IP address I can't run both at the same time.
 
 ## Getting started on the Raspberry Pi 3
 
