@@ -8,9 +8,7 @@ The Raspberry Pi is a very popular Arm-based system that runs Linux. It has a qu
 
 ## Summary
 
-* Setting up Pleroma is straightforward, but the [info on the repo page](https://git.pleroma.social/pleroma/pleroma) is rather terse, I followed [this guide](https://git.pleroma.social/pleroma/pleroma/wikis/Installing%20on%20debian%20based%20distributions). For Pleroma you need Elixir, and the instructions for installing it on the Pi are [here](https://www.erlang-solutions.com/blog/installing-elixir-on-a-raspberry-pi-the-easy-way.html).
-* There is also [this guide for installing on Debian/Ubuntu](https://git.pleroma.social/pleroma/pleroma/wikis/Installing%20on%20debian%20based%20distributions).
-
+* Building and setting up Pleroma is straightforward, I followed [the Pleroma guide for Debian based systems](https://docs-develop.pleroma.social/backend/installation/debian_based_en/). For Pleroma you need Elixir, and the instructions for installing it on the Pi are a little bit different than in the Pleroma guide for Debian, see below.
 * Usually you would set up and test Pleroma on a local port as a first step. 
 * But Pleroma only federates if you have a proper domain for your instance, and most ISPs don't allow that for ordinary users. So you need to arrange some form of dynamic DNS. I used [FreeMyIP](http://freemyip.com/), see below.
 * Typically your home router will have a firewall, so you'll have to make sure people can talk to it from the outside.  If you have an Apple Airport this is very easy using the Airport Utility.
