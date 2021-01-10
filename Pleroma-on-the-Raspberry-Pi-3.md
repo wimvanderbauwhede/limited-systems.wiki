@@ -22,48 +22,95 @@ The easiest way to get started is to connect a display, keyboard and mouse. The 
 Make sure that the Raspbian on your Pi is up-to-date:
 
 ```bash
-    $ sudo apt-get update
-    $ sudo apt-get dist-upgrade
+    $ sudo apt update
+    $ sudo apt full-upgrade
 ```
-At the time of writing (2019-01-05), after doing this, the distro is Stretch:
+
+Modify the files `/etc/apt/sources.list` and `/etc/apt/sources.list.d/raspi.list`
+In both files, change every occurrence of the word `stretch` to `buster`
+
+```bash
+    $ sudo apt update
+    $ sudo apt -y dist-upgrade
+```
+
+After doing this, the distro is Buster:
 
 ```bash
     $ cat /etc/os-release
-    PRETTY_NAME="Raspbian GNU/Linux 9 (stretch)"
+    PRETTY_NAME="Raspbian GNU/Linux 10 (buster)"
+```
+
+Alternatively, you can do a fresh install using `rpi-imager`. First [download the .deb](https://www.raspberrypi.org/software/), and install it:
+ 
+```bash
+    $ sudo apt install ./
+```
+
+Then run it
+
+```bash
+    $ rpi-imager
+```
+I selected Raspberry Pi OS Lite
+
+After the installation, this version boots to a login prompt. If you have a display and keyboard connected, yYou can login with user `pi`, password `raspberry`. The `pi` user has sudo. 
+
+### Headless access
+
+Because I want to run the as a server, I set it up headless, so no need for a display or keyboard.
+
+* put a file called "ssh" in the "boot" directory
+* put a file called "wpa_supplicant.conf" in the "boot" directory, [as explained in the docs](https://www.raspberrypi.org/documentation/configuration/wireless/headless.md
+):
+
+        country=your ISO 2-character country code (e.g. GB for me)
+        update_config=1
+        ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+        
+        network={
+             ssid="your SSID"
+             psk="your password in plaintext"
+             key_mgmt=WPA-PSK
+        }
+
+Reboot and you can now ssh into the pi over wifi.
+
+Update and upgrade again to get the latest version:
+
+```bash
+    $ sudo apt update
+    $ sudo apt upgrade
 ```
 
 The Linux kernel is now:
 
 ```bash
-    Linux 4.14.79-v7+ #1159 SMP Sun Nov 4 17:50:20 GMT 2018 armv7l
+    Linux rpi 5.4.83-v7+ #1379 SMP Mon Dec 14 13:08:57 GMT 2020 armv7l GNU/Linux
 ```
 This is advertised on log in or you can run `uname -a` to get this information.
 
-### Increasing swap space
-
-Mastodon requires a lot of memory, so I had to increase the swap space to 256MB. This is very easy: edit `/etc/dphys-swapfile` to set `CONF_SWAPSIZE=256`, then restart the service:
-```bash
-/etc/init.d/dphys-swapfile restart
-```
-
 ### Accounts
 
-Apart from the default `pi` account, which I only use for VNC access, I created three other accounts:
+Apart from the default `pi` account, which I only use for VNC access, I created another account for key-based `ssh` access and disallowed ssh access for all other users:
 
-- `pleroma`: to run Pleroma, no SSH access allowed
-- `mastodon`: to run Mastodon, no SSH access allowed
-- `wim`: for SSH access, I use key-based access
+```bash
+    $ adduser wim
+```
 
 Edit `/etc/ssh/sshd_config`:
 
 ```
 AllowUsers wim
-DenyUsers pi pleroma mastodon
+DenyUsers pi pleroma
 ```
 ```bash
 $ sudo systemctl restart ssh
 ```
-I allowed all three `sudo` access for convenience.
+I allowed `sudo` access for convenience.
+
+
+
 
 ### IP Setup for wired access
 
@@ -79,15 +126,19 @@ hosts:192.168.x.y	rpi.limited.systems
 
 ### Installing Elixir
 
-For Pleroma you need Elixir, and the instructions for installing it on the Pi are [here](https://www.erlang-solutions.com/blog/installing-elixir-on-a-raspberry-pi-the-easy-way.html)
+For Pleroma you need Elixir and Erlang (on which Elixir is based). To install these on the Pi, get the `.deb` files from [Erlang Solutions](https://www.erlang-solutions.com/resources/download.html) and install them:
 
-The Elixir version is the latest version offered by [Erlang Solutions](https://www.erlang-solutions.com/resources/download.html):
+```bash
+    $ sudo apt install ./elixir_1.8.1-1~raspbian~stretch_armhf.deb
+    $ sudo apt install ./esl-erlang_22.1.6-1~raspbian~buster_armhf.deb
+```
+After installation you should see:
 
 ```bash
     $ elixir -v
-    Erlang/OTP 20 [erts-9.1.5] [source] [smp:4:4] [ds:4:4:10] [async-threads:10] [kernel-poll:false]
+    Erlang/OTP 21 [erts-10.2.4] [source] [smp:4:4] [ds:4:4:10] [async-threads:1]
 
-    Elixir 1.6.1 (compiled with OTP 19)
+    Elixir 1.8.1 (compiled with Erlang/OTP 20)
 ```
 ### Building and setting up Pleroma
 
