@@ -104,6 +104,9 @@ Edit `/etc/ssh/sshd_config`:
 AllowUsers wim
 DenyUsers pi pleroma
 ```
+
+(the user `pleroma` will be created during setup of pleroma)
+
 ```bash
 $ sudo systemctl restart ssh
 ```
