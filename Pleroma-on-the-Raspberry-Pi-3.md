@@ -2,7 +2,7 @@
 
 This is a little guide a wrote for myself when setting up Pleroma on my Raspberry Pi 3. 
 
-The Raspberry Pi is a very popular Arm-based system that runs Linux. It has a quad-core Arm Cortex-A53 CPU and 1GB or memory.
+The Raspberry Pi is a very popular Arm-based system that runs Linux. The Pi 3 model B+ has a quad-core Arm Cortex-A53 CPU and 1GB or memory.
 
 ![Raspberry Pi 3 board](https://github.com/wimvanderbauwhede/limited-systems/blob/master/raspberry-pi-3.jpg)
 
@@ -17,7 +17,7 @@ The Raspberry Pi is a very popular Arm-based system that runs Linux. It has a qu
 
 ## Getting started on the Raspberry Pi 3
 
-The easiest way to get started is to connect a display, keyboard and mouse. The Pi will boot straight in to a graphical desktop. It will also automatically find your WiFi. You can then do some basic admin like [enabling VNC](https://www.raspberrypi.org/documentation/remote-access/vnc/), setting up wired Ethernet access and creating extra accounts.
+The easiest way to get started is to connect a display, keyboard and mouse. With the default image, the Pi will boot straight in to a graphical desktop. It will also automatically find your WiFi. You can then do some basic admin like [enabling VNC](https://www.raspberrypi.org/documentation/remote-access/vnc/), setting up wired Ethernet access and creating extra accounts.
 
 Make sure that the Raspbian on your Pi is up-to-date:
 
@@ -52,13 +52,13 @@ Then run it
 ```bash
     $ rpi-imager
 ```
-I selected Raspberry Pi OS Lite
+I selected Raspberry Pi OS Lite because to run a Pleroma server I don't need a desktop.
 
 After the installation, this version boots to a login prompt. If you have a display and keyboard connected, yYou can login with user `pi`, password `raspberry`. The `pi` user has sudo. 
 
 ### Headless access
 
-Because I want to run the as a server, I set it up headless, so no need for a display or keyboard.
+Because I want to run the Pi as a server, I set it up headless, so no need for a display or keyboard.
 
 * put a file called "ssh" in the "boot" directory
 * put a file called "wpa_supplicant.conf" in the "boot" directory, [as explained in the docs](https://www.raspberrypi.org/documentation/configuration/wireless/headless.md
@@ -92,7 +92,7 @@ This is advertised on log in or you can run `uname -a` to get this information.
 
 ### Accounts
 
-Apart from the default `pi` account, which I only use for VNC access, I created another account for key-based `ssh` access and disallowed ssh access for all other users:
+Apart from the default `pi` account, I created another account for key-based `ssh` access and disallowed ssh access for all other users:
 
 ```bash
     $ adduser wim
@@ -111,8 +111,6 @@ DenyUsers pi pleroma
 $ sudo systemctl restart ssh
 ```
 I allowed `sudo` access for convenience.
-
-
 
 
 ### IP Setup for wired access
@@ -145,7 +143,19 @@ After installation you should see:
 ```
 ### Building and setting up Pleroma
 
-Building and setting up Pleroma is also straightforward, I followed [this guide](https://docs-develop.pleroma.social/backend/installation/debian_based_en/). 
+Building and setting up Pleroma is also straightforward, I followed [this guide](https://docs-develop.pleroma.social/backend/installation/debian_based_en/). I ran into a few hitches:
+
+During the step to _generate the configuration_ by running `sudo -Hu pleroma mix pleroma.instance gen`, compiling `majic` failed due to a linker error. This is because the `ei` Erlang library is linked in the wrong order. To fix this: 
+
+```bash
+    cd deps/majic
+    sudo -Hu pleroma cc -I/usr/lib/erlang/usr/include -I/usr/local/include -std=c99 -g -Wall -Werror -DEI_INCOMPLETE -L/usr/lib/erlang/usr/lib -L/usr/local/lib src/libmagic_port.c -lpthread -lei -lm -lmagic -lerl_interface -lei -o priv/libmagic_port 
+    cd ../..
+```
+
+and re-run `sudo -Hu pleroma mix pleroma.instance gen`
+
+
 
 * The configuration for Pleroma is, for development mode, in `config/dev.exs` which includes `config/dev.secret.exs` or, for production mode, `config/prod.exs` which includes `config/prod.secret.exs`. 
 * To generate the secret key `secret_key_base` you can run the command
