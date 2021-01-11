@@ -211,36 +211,31 @@ hosts:10.0.x.y	rpi.limited.systems
 
 ## To get external IP and Dynamic DNS:
 
-I use [freemyip.com](freemyip.com), I registered two subdomains, one for Mastodon and one for Pleroma. To bind the domain to the IP address of the Pi, I use a script with the following commands:
+I use [freemyip.com](freemyip.com). You just register a subdomain, e.g. `pleroma.freemyip.com`. When you claim the domain you get a unique token `$MY_TOKEN`.
+To bind the domain to the IP address of the Pi, I use a script with the following commands:
 
 ```bash
 #!/usr/bin/env bash
 # Find your external IP address
 MY_IP=`dig +short myip.opendns.com @resolver1.opendns.com`
 # Bind it to your domain
-curl "https://freemyip.com/update?token=...&domain=...&myip=$MY_IP"
+curl "https://freemyip.com/update?token=$MY_TOKEN&domain=pleroma.freemyip.com&myip=$MY_IP"
 ```
 
 I created a service on the Pi to renew dynamic DNS, see the repo. 
 
-So now you can access your Mastodon and Pleroma instances via these domains. But this is not good enough because you can't get an SSL certificate for this domain, you need to use a domain that you own for that purpose.
+So now you can access your Pleroma instance via this domains. But this is not good enough because you can't get an SSL certificate for this domain, you need to use a domain that you own for that purpose.
 
 ## Setting up a domain 
 
-I used [Vidahost](https://www.vidahost.com/) as provider for my domain, but this should be similar for other providers. I bought the domain `limited.systems`.
+I used [Tsohost](https://www.tsohost.com/) as provider for my domain, but this should be similar for other providers. I bought the domain `limited.systems`.
 
 I added the domain `rpi.limited.systems` as follows:
 
 | Name | Type | Content |
 | -------- | -------- | -------- | 
-| limited.systems | NS | ns1.vhdns.net | 
-| limited.systems | NS | ns2.vhdns.net | 
-| limited.systems | A | 192.30.252.153 | 
-| www.limited.systems | CNAME | 192.30.252.153 | 
-| rpi.limited.systems | CNAME | ... | 
-| pynq.limited.systems | CNAME | ... | 
-
-The `A` and `www.` `CNAME` records point to GitHub.com, this was something I needed while I was setting up the domains.
+|...|||
+| rpi.limited.systems | CNAME | pleroma.freemyip.com | 
 
 ## Getting an SSL certificate
 
