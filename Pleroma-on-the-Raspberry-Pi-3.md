@@ -145,7 +145,7 @@ After installation you should see:
 
 Building and setting up Pleroma is also straightforward, I followed [this guide](https://docs-develop.pleroma.social/backend/installation/debian_based_en/). I ran into a few hitches:
 
-During the step to _generate the configuration_ by running `sudo -Hu pleroma mix pleroma.instance gen`, compiling `majic` failed due to a linker error. This is because the `ei` Erlang library is linked in the wrong order. To fix this: 
+* During the step to _generate the configuration_ by running `sudo -Hu pleroma mix pleroma.instance gen`, compiling `majic` failed due to a linker error. This is because the `ei` Erlang library is linked in the wrong order. To fix this: 
 
 ```bash
     cd deps/majic
@@ -155,9 +155,30 @@ During the step to _generate the configuration_ by running `sudo -Hu pleroma mix
 
 and re-run `sudo -Hu pleroma mix pleroma.instance gen`
 
+* Another hitch:
 
+```bash
+    ** (Mix) You're trying to run :pleroma on Elixir v1.8.1 but it has declared in its mix.exs file it supports only Elixir ~> 1.9
+```
+
+I simply edited `mix.exs` and changed `1.9` to `1.8`, and all was well.
+
+* A final, minor hitch:
+
+```bash
+    Compilation failed due to warnings while using the --warnings-as-errors option
+```
+
+There are in fact lots of warnings. To make them non-fatal, tell the build system we're in production mode rather than development:
+
+```bash
+    sudo -Hu pleroma MIX_ENV=prod mix pleroma.instance gen
+```
+
+### Configuration
 
 * The configuration for Pleroma is, for development mode, in `config/dev.exs` which includes `config/dev.secret.exs` or, for production mode, `config/prod.exs` which includes `config/prod.secret.exs`. 
+
 * To generate the secret key `secret_key_base` you can run the command
     ```bash
     pleroma@rpi:~/pleroma $ mix phx.gen.secret
