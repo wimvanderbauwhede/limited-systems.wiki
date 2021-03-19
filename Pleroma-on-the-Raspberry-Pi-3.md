@@ -189,6 +189,20 @@ There are in fact lots of warnings. To make them non-fatal, tell the build syste
     ```bash
     pleroma@rpi:~/pleroma MIX_ENV=prod mix phx.server
     ```
+* After running my instance for a while I noticed that I often got server errors on fetching of notifications. So I doubled the timeouts for `Ecto.Adapters.Postgres`, that seems to be enough:
+
+    ```elixir
+    config :pleroma, Pleroma.Repo,
+      adapter: Ecto.Adapters.Postgres,
+      username: "...",
+      password: "...",
+      database: "...",
+      hostname: "localhost",
+      pool_size: 10,
+      timeout: 30_000,
+      connect_timeout: 10_000,
+      pool_timeout: 10_000
+    ```
 
 ## Making your instance visible from the internet
 
